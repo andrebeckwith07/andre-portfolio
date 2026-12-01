@@ -1,0 +1,27 @@
+# Dependencies and build output
+node_modules/
+dist/
+build/
+.cache/
+
+# Private notes and source files (not part of the site)
+context/
+CLAUDE.md
+.claude/
+
+# Unused or outdated files
+assets/images/ad-lab.png
+assets/images/headshot.png
+assets/images/boxing/group-training.jpg
+assets/Andre-Beckwith-Resume.pdf
+resume.html
+
+# Secrets and system files
+.env
+.env.*
+*.key
+*.pem
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
