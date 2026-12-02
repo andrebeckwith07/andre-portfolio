@@ -186,7 +186,7 @@ window.SITE = {
     {
       role: "Retail Sales Associate",
       org: "Dick's Sporting Goods",
-      date: "Jul 2026 - Aug 2026",
+      date: "Jun 2026 - Aug 2026",
       bullets: [
         "Used point-of-sale and inventory systems for sales, returns, exchanges, and price overrides.",
         "Fixed register, scanner, and pricing problems on the spot and trained new hires on store systems."
