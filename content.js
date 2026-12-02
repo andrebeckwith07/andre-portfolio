@@ -317,24 +317,17 @@ window.SITE = {
     signoff: "Thanks for stopping by."
   },
 
-  // ---------- MINI MONARCH (the little boxer) ----------
-  // What he says when you reach each section. Keep them short.
-  monarch: {
-    top: "Hey! I'm Monarch. Scroll and I'll follow.",
-    resume: "Here's the whole fight card.",
-    about: "Round 1: meet Andre.",
-    projects: "Jab, cross! Check out these builds.",
-    certifications: "Belts earned. More coming.",
-    experience: "Real jobs, real systems.",
-    leadership: "This is the boxing part. My favorite.",
-    galleries: "Swipe through these!",
-    contact: "Go ahead, hit that email button!",
-    clicks: [
-      "Keep your guard up.",
-      "Strong passwords, strong guard.",
-      "Hands up, firewall up.",
-      "One more round!",
-      "Patch early, patch often."
-    ]
+  // ---------- PING (the data packet) ----------
+  // The message that shows next to it when it reaches each section. Keep them short.
+  ping: {
+    top: "ping andrebeckwith.com ...",
+    resume: "GET /resume  200 OK",
+    about: "GET /about  200 OK",
+    projects: "GET /projects  200 OK",
+    certifications: "GET /certifications  200 OK",
+    experience: "GET /experience  200 OK",
+    leadership: "GET /leadership  200 OK",
+    galleries: "GET /beyond-the-classroom  200 OK",
+    contact: "Connection established \u2713"
   }
 };

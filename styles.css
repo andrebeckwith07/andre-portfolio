@@ -542,49 +542,90 @@ main, .footer, .nav { position: relative; z-index: 1; }
 .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.shown { opacity: 1; transform: none; }
 
-/* ---------- Mini Monarch ---------- */
-.monarch {
-  position: fixed; right: 22px; top: 100px; z-index: 40;
-  width: 76px;
-  transition: top .5s cubic-bezier(.3,1.4,.6,1);
+/* ---------- Ping: the data packet on the network line ---------- */
+.ping {
+  position: fixed; right: 26px; top: 104px; bottom: 74px; width: 14px; z-index: 40;
   pointer-events: none;
 }
-.monarch.hidden { display: none; }
-.monarch-body { pointer-events: auto; cursor: pointer; width: 76px; height: 95px; }
-.monarch-body svg { width: 100%; height: 100%; overflow: visible; shape-rendering: crispEdges; }
-.monarch .bob { animation: bob 0.9s steps(2) infinite; }
-.monarch.moving .bob { animation-duration: .3s; }
-@keyframes bob { 50% { transform: translateY(-4px); } }
-.monarch .lead, .monarch .rear { transition: transform .09s steps(2); }
-.monarch.jab .lead { transform: translateX(-9px); }
-.monarch.cross .rear { transform: translateX(-12px); }
-.monarch.point .lead { transform: translate(-9px, 3px); }
-.monarch .shadow { animation: shadow 0.9s steps(2) infinite; transform-origin: center; transform-box: fill-box; }
-@keyframes shadow { 50% { transform: scaleX(.8); } }
-
-.monarch-bubble {
-  position: absolute; right: 82px; top: 6px;
-  width: max-content; max-width: 210px;
-  background: var(--text); color: #10203a;
-  font-family: var(--sans); font-size: 13.5px; line-height: 1.4; font-weight: 600;
-  padding: 9px 13px; border-radius: 14px;
-  box-shadow: 0 8px 22px -8px rgba(0,0,0,.5);
-  opacity: 0; transform: translateX(6px) scale(.95);
-  transition: opacity .25s ease, transform .25s ease;
+.ping.hidden { display: none; }
+.ping-rail { position: absolute; inset: 0; }
+.ping-rail::before {
+  content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; transform: translateX(-50%);
+  background: repeating-linear-gradient(to bottom, rgba(123,175,212,.35) 0 6px, transparent 6px 11px);
+  border-radius: 2px;
 }
-.monarch-bubble::after {
-  content: ""; position: absolute; right: -6px; top: 14px;
-  border: 7px solid transparent; border-right: 0; border-left-color: var(--text);
+.ping-fill {
+  position: absolute; left: 50%; top: 0; width: 2px; height: 0; transform: translateX(-50%);
+  background: linear-gradient(to bottom, rgba(123,175,212,.5), var(--gold));
+  box-shadow: 0 0 8px rgba(255,199,44,.35); border-radius: 2px;
 }
-.monarch-bubble.show { opacity: 1; transform: none; }
+.ping-node {
+  position: absolute; left: 50%; width: 12px; height: 12px; padding: 0; margin: -6px 0 0 -6px;
+  border-radius: 50%; border: 2px solid rgba(123,175,212,.55); background: var(--bg);
+  cursor: pointer; pointer-events: auto; transition: border-color .3s ease, background .3s ease, transform .2s ease;
+}
+.ping-node::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; } /* bigger tap area */
+.ping-node:hover, .ping-node:focus-visible { transform: scale(1.25); outline: none; border-color: var(--gold); }
+.ping-node.passed { border-color: var(--gold); background: rgba(255,199,44,.25); }
+.ping-label {
+  position: absolute; right: 20px; top: 50%; transform: translate(4px, -50%);
+  white-space: nowrap; font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+  background: var(--card-solid); border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px;
+  opacity: 0; transition: opacity .2s ease, transform .2s ease; pointer-events: none;
+}
+.ping-node:hover .ping-label, .ping-node:focus-visible .ping-label { opacity: 1; transform: translate(0, -50%); }
 
-.monarch-toggle {
+.ping-packet { position: absolute; left: 50%; top: 0; width: 0; height: 0; }
+.ping-dot {
+  position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 4px;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(255,199,44,.18), 0 0 16px 4px rgba(255,199,44,.55);
+  transform: rotate(45deg);
+  animation: ping-glow 1.8s ease-in-out infinite;
+}
+/* a short light trail behind the packet while it moves */
+.ping-dot::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 3px; height: 0;
+  background: linear-gradient(to top, rgba(141,187,224,.9), transparent);
+  transform: rotate(-45deg) translate(-50%, -100%); transform-origin: 0 0;
+  transition: height .25s ease; border-radius: 2px;
+}
+.ping.moving .ping-dot::before { height: 34px; }
+@keyframes ping-glow {
+  50% { box-shadow: 0 0 0 6px rgba(255,199,44,.08), 0 0 24px 7px rgba(255,199,44,.4); }
+}
+.ping-tag {
+  position: absolute; right: 18px; top: 0; transform: translate(6px, -50%);
+  width: max-content; max-width: 230px;
+  font-family: var(--mono); font-size: 12px; line-height: 1.4; color: var(--blue);
+  background: var(--card-solid); border: 1px solid var(--line-strong); border-radius: 10px;
+  padding: 6px 10px; box-shadow: 0 10px 24px -10px rgba(0,0,0,.6);
+  opacity: 0; transition: opacity .25s ease, transform .25s ease;
+}
+.ping-tag.show { opacity: 1; transform: translate(0, -50%); }
+
+/* end of the line: connection established */
+.ping.connected .ping-dot {
+  background: var(--green);
+  box-shadow: 0 0 0 3px rgba(126,226,168,.2), 0 0 18px 5px rgba(126,226,168,.55);
+  animation: ping-connected 1.4s ease-out infinite;
+}
+.ping.connected .ping-node.active { border-color: var(--green); background: rgba(126,226,168,.3); }
+.ping.connected .ping-tag { color: var(--green); border-color: rgba(126,226,168,.45); }
+@keyframes ping-connected {
+  0% { box-shadow: 0 0 0 0 rgba(126,226,168,.55), 0 0 18px 5px rgba(126,226,168,.5); }
+  100% { box-shadow: 0 0 0 14px rgba(126,226,168,0), 0 0 18px 5px rgba(126,226,168,.5); }
+}
+.ping.still .ping-dot, .ping.still.connected .ping-dot { animation: none; }
+.ping.still .ping-dot::before { display: none; }
+
+.ping-toggle {
   position: fixed; right: 14px; bottom: 14px; z-index: 41;
   font-family: var(--sans); font-size: 12.5px; font-weight: 600;
   background: var(--card-solid); color: var(--muted);
   border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; cursor: pointer;
 }
-.monarch-toggle:hover { color: var(--text); border-color: var(--line-strong); }
+.ping-toggle:hover { color: var(--text); border-color: var(--line-strong); }
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1080px) {
@@ -626,10 +667,11 @@ main, .footer, .nav { position: relative; z-index: 1; }
   .certs { grid-template-columns: 1fr; }
   .job { grid-template-columns: 1fr; gap: 6px; padding: 20px; }
   .cursor-glow { display: none; }
-  /* boxer stays in the corner on phones */
-  .monarch { top: auto !important; bottom: 52px; right: 10px; width: 48px; }
-  .monarch-body { width: 48px; height: 60px; }
-  .monarch-bubble { right: 54px; top: -4px; max-width: 170px; }
+  /* thinner network line on phones, hugging the right edge */
+  .ping { right: 4px; top: 76px; bottom: 60px; width: 10px; }
+  .ping-node { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-width: 1.5px; }
+  .ping-dot { left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 3px; }
+  .ping-tag { font-size: 11px; max-width: 190px; right: 14px; }
 }
 @media (max-width: 420px) {
   .hero-side { grid-template-columns: 1fr; justify-items: start; }
