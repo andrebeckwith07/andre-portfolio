@@ -4,10 +4,10 @@ A one-page portfolio built with plain HTML, CSS, and JavaScript. Nothing to inst
 
 ## Files
 - `index.html`: the page layout
-- `content.js`: **all the words on the site.** Edit this one to change text, links, or what Ping says
+- `content.js`: **all the words on the site.** Edit this one to change text, links, or what Lockie says
 - `styles.css`: colors, fonts, and layout
 - `main.js`: builds the page from `content.js`
-- `ping.js`: Ping, the glowing data packet that travels down the page as you scroll
+- `lockie.js`: Lockie, the padlock robot who follows you down the page
 - `Andre-Beckwith-Resume.pdf`: the resume the "View Resume" buttons open
 - `assets/`: images and videos (`assets/videos`)
 

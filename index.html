@@ -153,12 +153,15 @@
     <p id="video-title"></p>
   </dialog>
 
-  <!-- Ping, the data packet that travels down the page -->
-  <div class="ping" id="ping" aria-hidden="true"></div>
-  <button class="ping-toggle" id="ping-toggle" type="button">Hide Ping</button>
+  <!-- Lockie, the padlock robot that follows you -->
+  <div class="lockie" id="lockie" aria-hidden="true">
+    <div class="lockie-bubble" id="lockie-bubble"></div>
+    <div class="lockie-bot" id="lockie-bot" title="Click me"></div>
+  </div>
+  <button class="lockie-toggle" id="lockie-toggle" type="button">Hide Lockie</button>
 
   <script src="content.js"></script>
   <script src="main.js"></script>
-  <script src="ping.js"></script>
+  <script src="lockie.js"></script>
 </body>
 </html>

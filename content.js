@@ -317,17 +317,24 @@ window.SITE = {
     signoff: "Thanks for stopping by."
   },
 
-  // ---------- PING (the data packet) ----------
-  // The message that shows next to it when it reaches each section. Keep them short.
-  ping: {
-    top: "ping andrebeckwith.com ...",
-    resume: "GET /resume  200 OK",
-    about: "GET /about  200 OK",
-    projects: "GET /projects  200 OK",
-    certifications: "GET /certifications  200 OK",
-    experience: "GET /experience  200 OK",
-    leadership: "GET /leadership  200 OK",
-    galleries: "GET /beyond-the-classroom  200 OK",
-    contact: "Connection established \u2713"
+  // ---------- LOCKIE (the padlock robot) ----------
+  // What he says when you reach each section, and when you click him. Keep them short.
+  lockie: {
+    top: "Hi, I'm Lockie! Scroll and I'll show you around.",
+    resume: "Here's the whole thing on one page.",
+    about: "Meet Andre.",
+    projects: "Grab a wrench. These labs got built.",
+    certifications: "Certs earned. More coming.",
+    experience: "Real jobs, real systems.",
+    leadership: "Leading in and out of the ring.",
+    galleries: "Some moments outside of class.",
+    contact: "Unlocked! Send Andre an email.",
+    clicks: [
+      "Use a password manager.",
+      "Turn on two-factor login.",
+      "Patch early, patch often.",
+      "Think before you click that link.",
+      "Locked and loaded."
+    ]
   }
 };
