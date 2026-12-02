@@ -317,24 +317,24 @@ window.SITE = {
     signoff: "Thanks for stopping by."
   },
 
-  // ---------- LOCKIE (the padlock robot) ----------
+  // ---------- MINI MONARCH (the little boxer) ----------
   // What he says when you reach each section, and when you click him. Keep them short.
-  lockie: {
-    top: "Hi, I'm Lockie! Scroll and I'll show you around.",
-    resume: "Here's the whole thing on one page.",
-    about: "Meet Andre.",
-    projects: "Grab a wrench. These labs got built.",
-    certifications: "Certs earned. More coming.",
+  monarch: {
+    top: "Hey! I'm Monarch. Scroll and I'll follow.",
+    resume: "Here's the whole fight card.",
+    about: "Round 1: meet Andre.",
+    projects: "Jab, cross! Check out these builds.",
+    certifications: "Belts earned. More coming.",
     experience: "Real jobs, real systems.",
-    leadership: "Leading in and out of the ring.",
-    galleries: "Some moments outside of class.",
-    contact: "Unlocked! Send Andre an email.",
+    leadership: "This is the boxing part. My favorite.",
+    galleries: "Swipe through these!",
+    contact: "Go ahead, hit that email button!",
     clicks: [
-      "Use a password manager.",
-      "Turn on two-factor login.",
-      "Patch early, patch often.",
-      "Think before you click that link.",
-      "Locked and loaded."
+      "Keep your guard up.",
+      "Strong passwords, strong guard.",
+      "Hands up, firewall up.",
+      "One more round!",
+      "Patch early, patch often."
     ]
   }
 };

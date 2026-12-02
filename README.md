@@ -4,10 +4,10 @@ A one-page portfolio built with plain HTML, CSS, and JavaScript. Nothing to inst
 
 ## Files
 - `index.html`: the page layout
-- `content.js`: **all the words on the site.** Edit this one to change text, links, or what Lockie says
+- `content.js`: **all the words on the site.** Edit this one to change text, links, or what the boxer says
 - `styles.css`: colors, fonts, and layout
 - `main.js`: builds the page from `content.js`
-- `lockie.js`: Lockie, the padlock robot who follows you down the page
+- `monarch.js`: Mini Monarch, the little boxer who follows you down the page
 - `Andre-Beckwith-Resume.pdf`: the resume the "View Resume" buttons open
 - `assets/`: images and videos (`assets/videos`)
 
