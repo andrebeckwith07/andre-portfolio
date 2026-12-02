@@ -542,31 +542,41 @@ main, .footer, .nav { position: relative; z-index: 1; }
 .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.shown { opacity: 1; transform: none; }
 
-/* ---------- Mini Monarch: the soft cartoon boxer ---------- */
+/* ---------- Mini Monarch: comic-book style boxer ---------- */
 .monarch {
   position: fixed; right: 16px; top: 100px; z-index: 40;
-  width: 84px;
-  transition: top .6s cubic-bezier(.25,.8,.3,1);
+  width: 88px;
+  transition: top .35s cubic-bezier(.2,.9,.3,1.25);
   pointer-events: none;
 }
 .monarch.hidden { display: none; }
-.monarch-body { pointer-events: auto; cursor: pointer; width: 84px; height: 115px; }
+.monarch-body { pointer-events: auto; cursor: pointer; width: 88px; height: 114px; }
 .monarch-body svg { width: 100%; height: 100%; overflow: visible; }
-.monarch .bob { animation: mm-bob 2.2s ease-in-out infinite; transform-origin: 48px 106px; }
-.monarch.moving .bob { animation-duration: .9s; }
-.monarch.punching .bob { animation: none; transform: translateX(-1.5px) rotate(-2deg); transition: transform .2s ease; }
-@keyframes mm-bob {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  50% { transform: translateY(-2.5px) rotate(-.6deg); }
+/* bouncing on his toes like a real boxer, with a little squash on landing */
+.monarch .bob { animation: mm-bounce .55s cubic-bezier(.45,0,.55,1) infinite; transform-origin: 48px 107px; }
+@keyframes mm-bounce {
+  0%, 100% { transform: translateY(0) scale(1.02, .97); }
+  45% { transform: translateY(-4px) scale(.99, 1.02); }
 }
-.monarch .shadow { animation: mm-shadow 2.2s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
-@keyframes mm-shadow { 50% { transform: scaleX(.88); opacity: .8; } }
-.monarch .eye { transform-origin: 39.5px 30.5px; animation: mm-blink 4.6s ease-in-out infinite; }
-@keyframes mm-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+.monarch .shadow { animation: mm-shadow .55s cubic-bezier(.45,0,.55,1) infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes mm-shadow { 45% { transform: scaleX(.78); opacity: .7; } }
+/* he leans into the punches */
+.monarch.punching .bob { animation: none; transform: translateX(-2px) rotate(-4deg); }
+.monarch .eye { transform-origin: 39.5px 30.6px; animation: mm-blink 4s steps(1) infinite; }
+@keyframes mm-blink { 0%, 95% { transform: scaleY(1); } 96%, 99% { transform: scaleY(.15); } }
+.monarch .speed { opacity: 0; transition: opacity .06s linear; }
+.monarch .pow { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.monarch.hit .pow { animation: mm-pow .42s ease-out; }
+@keyframes mm-pow {
+  0% { opacity: 0; scale: .3; }
+  25% { opacity: 1; scale: 1.15; }
+  70% { opacity: 1; scale: 1; }
+  100% { opacity: 0; scale: 1.05; }
+}
 .monarch.still .bob, .monarch.still .shadow, .monarch.still .eye { animation: none; }
 
 .monarch-bubble {
-  position: absolute; right: 88px; top: 6px;
+  position: absolute; right: 92px; top: 6px;
   width: max-content; max-width: 210px;
   background: var(--text); color: #10203a;
   font-family: var(--sans); font-size: 13.5px; line-height: 1.4; font-weight: 600;
@@ -630,9 +640,9 @@ main, .footer, .nav { position: relative; z-index: 1; }
   .job { grid-template-columns: 1fr; gap: 6px; padding: 20px; }
   .cursor-glow { display: none; }
   /* boxer stays in the corner on phones */
-  .monarch { top: auto !important; bottom: 50px; right: 6px; width: 56px; }
-  .monarch-body { width: 56px; height: 77px; }
-  .monarch-bubble { right: 60px; top: 0; max-width: 170px; font-size: 12.5px; }
+  .monarch { top: auto !important; bottom: 50px; right: 6px; width: 58px; }
+  .monarch-body { width: 58px; height: 75px; }
+  .monarch-bubble { right: 62px; top: 0; max-width: 170px; font-size: 12.5px; }
 }
 @media (max-width: 420px) {
   .hero-side { grid-template-columns: 1fr; justify-items: start; }

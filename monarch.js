@@ -1,6 +1,7 @@
 // Mini Monarch: a little boxer who follows you down the page.
-// He floats down the right side as you scroll, throws a soft jab-cross
-// when you reach a new section, and says the lines from content.js.
+// Comic-book style: bold outlines, he bounces on his toes like a real
+// boxer, and throws snappy jab-cross combos with speed lines and a POW
+// when you reach a new section. His lines come from content.js.
 (function () {
   "use strict";
   var LINES = (window.SITE && window.SITE.monarch) || {};
@@ -13,85 +14,114 @@
   if (reduceMotion) root.classList.add("still");
 
   var C = {
-    skin: "#d9a678", skinShade: "#c48d60", hair: "#241812",
-    navy: "#003057", blue: "#7BAFD4", gold: "#FFC72C", goldShade: "#e3a91a",
-    white: "#f4f7fb", shoe: "#dfe7f1"
+    ink: "#0d1424",                          // the comic outline color
+    skin: "#b5753f", skinShade: "#965c2e",   // caramel
+    hair: "#1d130e",
+    navy: "#003057", blue: "#7BAFD4", gold: "#FFC72C",
+    red: "#e0353b", redShade: "#b5262c", white: "#f7f9fc",
+    shoe: "#f7f9fc"
   };
+  var O = ' stroke="' + C.ink + '" stroke-width="1.8" stroke-linejoin="round"';
 
   // He faces left, toward the page. Shoulders stay put; gloves move.
   var SHOULDER = { lead: { x: 41, y: 57 }, rear: { x: 57, y: 57 } };
   var POSES = {
     guard: { lead: { x: 31, y: 45 }, rear: { x: 39, y: 52 } },
-    jab:   { lead: { x: 5,  y: 45 }, rear: { x: 39, y: 52 } },
-    cross: { lead: { x: 33, y: 50 }, rear: { x: 7,  y: 47 } },
+    jab:   { lead: { x: 3,  y: 45 }, rear: { x: 39, y: 52 } },
+    cross: { lead: { x: 33, y: 50 }, rear: { x: 4,  y: 47 } },
     point: { lead: { x: 12, y: 66 }, rear: { x: 39, y: 52 } }
   };
 
+  function glove(id, fill) {
+    return '<g id="' + id + '">' +
+      '<circle r="8.6" fill="' + fill + '"' + O + '/>' +
+      '<path d="M-4.5 -4a5 5 0 0 1 4.5 -2.6" stroke="#ffb3b5" stroke-width="1.7" fill="none" stroke-linecap="round"/>' +
+      // white cuff and a white stripe
+      '<path d="M4.2 -7.4a8.6 8.6 0 0 1 0 14.8" stroke="' + C.ink + '" stroke-width="5.4" fill="none" stroke-linecap="round"/>' +
+      '<path d="M4.2 -7.4a8.6 8.6 0 0 1 0 14.8" stroke="' + C.white + '" stroke-width="3.2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M-1 -8.2v16.4" stroke="' + C.white + '" stroke-width="1.6" stroke-linecap="round"/>' +
+    "</g>";
+  }
+  function armPaths(side, color) {
+    return '<path id="mm-' + side + '-arm-o" stroke="' + C.ink + '" stroke-width="10.6" fill="none" stroke-linecap="round"/>' +
+           '<path id="mm-' + side + '-arm" stroke="' + color + '" stroke-width="7" fill="none" stroke-linecap="round"/>';
+  }
+
   body.innerHTML =
-    '<svg viewBox="-6 0 82 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mini Monarch, a cartoon boxer">' +
-      '<ellipse class="shadow" cx="48" cy="108" rx="17" ry="2.6" fill="rgba(0,0,0,.3)"/>' +
+    '<svg viewBox="-12 0 88 114" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mini Monarch, a comic-style boxer">' +
+      '<ellipse class="shadow" cx="48" cy="109" rx="17" ry="2.8" fill="rgba(0,0,0,.35)"/>' +
       '<g class="bob">' +
         // rear arm (behind the body)
-        '<path id="mm-rear-arm" stroke="' + C.skinShade + '" stroke-width="7.5" fill="none" stroke-linecap="round"/>' +
-        '<g id="mm-rear-glove"><circle r="8.2" fill="' + C.goldShade + '"/><path d="M3.5 -6.5a8 8 0 0 1 0 13" stroke="' + C.white + '" stroke-width="3" fill="none" stroke-linecap="round"/></g>' +
-        // legs and shoes
-        '<rect x="38" y="84" width="9" height="20" rx="4.5" fill="' + C.skinShade + '"/>' +
-        '<rect x="50" y="84" width="9" height="20" rx="4.5" fill="' + C.skin + '"/>' +
-        '<rect x="33" y="100" width="15" height="7" rx="3.5" fill="' + C.shoe + '"/>' +
-        '<rect x="46" y="100" width="15" height="7" rx="3.5" fill="' + C.shoe + '"/>' +
-        '<rect x="33" y="105" width="15" height="2.6" rx="1.3" fill="' + C.blue + '"/>' +
-        '<rect x="46" y="105" width="15" height="2.6" rx="1.3" fill="' + C.blue + '"/>' +
+        armPaths("rear", C.skinShade) + glove("mm-rear-glove", C.redShade) +
+        // legs and boxing boots
+        '<rect x="38" y="84" width="9" height="19" rx="4.5" fill="' + C.skinShade + '"' + O + '/>' +
+        '<rect x="50" y="84" width="9" height="19" rx="4.5" fill="' + C.skin + '"' + O + '/>' +
+        '<path d="M34 99h13v8h-15q0-6 2-8z" fill="' + C.shoe + '"' + O + '/>' +
+        '<path d="M47 99h13v8h-15q0-6 2-8z" fill="' + C.shoe + '"' + O + '/>' +
+        '<path d="M35 102h11M48 102h11" stroke="' + C.red + '" stroke-width="1.6"/>' +
         // torso
-        '<rect x="35" y="47" width="28" height="34" rx="13" fill="' + C.skin + '"/>' +
-        '<path d="M41 62q8 4 16 0" stroke="' + C.skinShade + '" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".7"/>' +
+        '<rect x="35" y="47" width="28" height="34" rx="13" fill="' + C.skin + '"' + O + '/>' +
+        '<path d="M41 61q8 4 16 0M49 64v8" stroke="' + C.skinShade + '" stroke-width="1.5" fill="none" stroke-linecap="round"/>' +
         // trunks
-        '<path d="M34 74h30v10q0 8-7 8h-5l-3-6-3 6h-5q-7 0-7-8z" fill="' + C.navy + '"/>' +
-        '<rect x="34" y="72" width="30" height="5" rx="2.5" fill="' + C.gold + '"/>' +
-        '<path d="M58 77v13" stroke="' + C.blue + '" stroke-width="2.2" stroke-linecap="round"/>' +
+        '<path d="M34 74h30v10q0 8-7 8h-5l-3-6-3 6h-5q-7 0-7-8z" fill="' + C.navy + '"' + O + '/>' +
+        '<rect x="34" y="72" width="30" height="5" rx="2.5" fill="' + C.gold + '"' + O + '/>' +
+        '<path d="M58 78v12" stroke="' + C.blue + '" stroke-width="2.2" stroke-linecap="round"/>' +
         // neck and head
-        '<rect x="44" y="40" width="10" height="10" rx="4" fill="' + C.skinShade + '"/>' +
-        '<circle cx="48" cy="30" r="15" fill="' + C.skin + '"/>' +
-        '<ellipse cx="57.5" cy="31" rx="3" ry="4" fill="' + C.skinShade + '"/>' +
-        // hair: short and curly on top
-        '<path d="M33.4 28.5Q33 14 48 13.6Q62.5 13.6 63.2 28.5Q61 22 55 21Q48 23.5 40 21.6Q35 23 33.4 28.5Z" fill="' + C.hair + '"/>' +
-        '<g fill="' + C.hair + '"><circle cx="38" cy="18.5" r="3.4"/><circle cx="44" cy="15.2" r="3.6"/><circle cx="51" cy="14.6" r="3.6"/><circle cx="57.5" cy="17.4" r="3.4"/><circle cx="61.2" cy="22.5" r="2.8"/></g>' +
-        // face (looking left)
-        '<path d="M36.5 26.6q3-1.6 6 0" stroke="' + C.hair + '" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
-        '<g class="eye"><ellipse cx="39.5" cy="30.5" rx="1.8" ry="2.2" fill="' + C.hair + '"/><circle cx="38.9" cy="29.8" r=".6" fill="#fff"/></g>' +
-        '<path d="M33.3 32.5q-1.4 1.6.3 2.6" stroke="' + C.skinShade + '" stroke-width="1.4" fill="none" stroke-linecap="round"/>' +
-        '<path class="mouth" d="M36 37.6q3 1.8 6 .2" stroke="#7a4a32" stroke-width="1.5" fill="none" stroke-linecap="round"/>' +
-        '<ellipse cx="44" cy="35" rx="2.4" ry="1.4" fill="#e58f7a" opacity=".35"/>' +
+        '<rect x="44" y="39" width="10" height="11" rx="4" fill="' + C.skinShade + '"' + O + '/>' +
+        '<circle cx="48" cy="30" r="15" fill="' + C.skin + '"' + O + '/>' +
+        '<ellipse cx="57" cy="31" rx="2.3" ry="3.2" fill="' + C.skin + '"' + O + '/><path d="M57.4 29.6q-1 1.4 0 2.8" stroke="' + C.skinShade + '" stroke-width="1.2" fill="none"/>' +
+        // hair: short curls on top
+        '<g fill="' + C.hair + '"' + O + '>' +
+          '<path d="M33.4 28.5Q33 14 48 13.6Q62.5 13.6 63.2 28.5Q61 22 55 21Q48 23.5 40 21.6Q35 23 33.4 28.5Z"/>' +
+          '<circle cx="38" cy="18.5" r="3.4"/><circle cx="44" cy="15.2" r="3.6"/><circle cx="51" cy="14.6" r="3.6"/><circle cx="57.5" cy="17.4" r="3.4"/><circle cx="61.2" cy="22.5" r="2.8"/>' +
+        "</g>" +
+        // face (looking left), with a focused fighter brow
+        '<path class="brow" d="M36 26.2l6.2 1.2" stroke="' + C.hair + '" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+        '<g class="eye"><ellipse cx="39.5" cy="30.6" rx="1.9" ry="2.3" fill="' + C.ink + '"/><circle cx="38.9" cy="29.9" r=".6" fill="#fff"/></g>' +
+        '<path d="M33.2 32.5q-1.5 1.6.3 2.6" stroke="' + C.skinShade + '" stroke-width="1.5" fill="none" stroke-linecap="round"/>' +
+        '<path class="mouth" d="M36 37.6q3 1.4 6-.2" stroke="#5a3019" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
         // lead arm (in front)
-        '<path id="mm-lead-arm" stroke="' + C.skin + '" stroke-width="7.5" fill="none" stroke-linecap="round"/>' +
-        '<g id="mm-lead-glove"><circle r="8.8" fill="' + C.gold + '"/><path d="M3.8 -7a8.6 8.6 0 0 1 0 14" stroke="' + C.white + '" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M-4 -3.5a4.5 4.5 0 0 1 4 -2.5" stroke="#fff3c4" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/></g>' +
+        armPaths("lead", C.skin) + glove("mm-lead-glove", C.red) +
+        // speed lines and the POW burst
+        '<g id="mm-speed" class="speed" stroke="' + C.white + '" stroke-width="1.6" stroke-linecap="round">' +
+          '<path d="M10 -5h9"/><path d="M12 0h12"/><path d="M10 5h9"/></g>' +
+        '<g id="mm-pow" class="pow"><path d="M0-11l3 6 7-3-3 7 7 2-7 3 3 7-7-3-3 6-3-6-7 3 3-7-7-3 7-2-3-7 7 3z" fill="' + C.gold + '" stroke="' + C.ink + '" stroke-width="1.6" stroke-linejoin="round"/>' +
+          '<text y="2.6" text-anchor="middle" font-family="Schibsted Grotesk, Arial Black, sans-serif" font-weight="800" font-size="6.5" fill="' + C.red + '">POW</text></g>' +
       "</g>" +
     "</svg>";
 
+  function $(id) { return document.getElementById(id); }
   var el = {
-    leadArm: document.getElementById("mm-lead-arm"), leadGlove: document.getElementById("mm-lead-glove"),
-    rearArm: document.getElementById("mm-rear-arm"), rearGlove: document.getElementById("mm-rear-glove")
+    leadArm: $("mm-lead-arm"), leadArmO: $("mm-lead-arm-o"), leadGlove: $("mm-lead-glove"),
+    rearArm: $("mm-rear-arm"), rearArmO: $("mm-rear-arm-o"), rearGlove: $("mm-rear-glove"),
+    speed: $("mm-speed"), pow: $("mm-pow")
   };
 
-  // ---- Smooth arm movement ----
+  // ---- Arm movement: quick and snappy out, quick back ----
   var pose = JSON.parse(JSON.stringify(POSES.guard));
   var from = null, to = POSES.guard, t0 = 0, dur = 1;
-  function easeOutBack(t) { var c = 1.4; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }
-  function easeInOut(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
-  var ease = easeOutBack;
+  function easeOutExpo(t) { return t === 1 ? 1 : 1 - Math.pow(2, -10 * t); }
+  function easeOutQuad(t) { return 1 - (1 - t) * (1 - t); }
+  var ease = easeOutExpo;
 
-  function arm(path, glove, s, g, side) {
-    // a soft bend at the elbow
-    var mx = (s.x + g.x) / 2, my = (s.y + g.y) / 2 + (side === "lead" ? 7 : 6);
-    path.setAttribute("d", "M" + s.x + " " + s.y + " Q" + mx.toFixed(1) + " " + my.toFixed(1) + " " + g.x.toFixed(1) + " " + g.y.toFixed(1));
+  function arm(path, outline, glove, s, g) {
+    var mx = (s.x + g.x) / 2, my = (s.y + g.y) / 2 + 6;
+    var d = "M" + s.x + " " + s.y + " Q" + mx.toFixed(1) + " " + my.toFixed(1) + " " + g.x.toFixed(1) + " " + g.y.toFixed(1);
+    path.setAttribute("d", d); outline.setAttribute("d", d);
     glove.setAttribute("transform", "translate(" + g.x.toFixed(1) + " " + g.y.toFixed(1) + ")");
   }
-  function draw(breath) {
-    var b = breath || 0;
-    arm(el.leadArm, el.leadGlove, SHOULDER.lead, { x: pose.lead.x, y: pose.lead.y + b }, "lead");
-    arm(el.rearArm, el.rearGlove, SHOULDER.rear, { x: pose.rear.x, y: pose.rear.y + b * 0.7 }, "rear");
+  function draw(b) {
+    b = b || 0;
+    var lead = { x: pose.lead.x, y: pose.lead.y + b }, rear = { x: pose.rear.x, y: pose.rear.y + b };
+    arm(el.rearArm, el.rearArmO, el.rearGlove, SHOULDER.rear, rear);
+    arm(el.leadArm, el.leadArmO, el.leadGlove, SHOULDER.lead, lead);
+    // speed lines trail behind whichever glove is out
+    var out = lead.x < rear.x ? lead : rear;
+    el.speed.setAttribute("transform", "translate(" + out.x.toFixed(1) + " " + out.y.toFixed(1) + ")");
+    el.speed.style.opacity = out.x < 16 && from ? 1 : 0;
   }
   function moveTo(name, ms, easing) {
-    from = JSON.parse(JSON.stringify(pose)); to = POSES[name]; t0 = performance.now(); dur = ms; ease = easing || easeOutBack;
+    from = JSON.parse(JSON.stringify(pose)); to = POSES[name]; t0 = performance.now(); dur = ms; ease = easing || easeOutExpo;
     if (reduceMotion) { pose = JSON.parse(JSON.stringify(to)); from = null; draw(0); }
   }
   function frame(now) {
@@ -103,12 +133,18 @@
       });
       if (t >= 1) from = null;
     }
-    // gentle "breathing" bob of the gloves while in guard
-    draw(Math.sin(now / 420) * 1.2);
+    // gloves move with his bounce
+    draw(Math.max(0, Math.sin(now / 550 * Math.PI * 2)) * 1.4);
     requestAnimationFrame(frame);
   }
   draw(0);
   if (!reduceMotion) requestAnimationFrame(frame);
+
+  function pow(where) {
+    if (reduceMotion) return;
+    el.pow.setAttribute("transform", "translate(" + (where.x - 6) + " " + where.y + ")");
+    root.classList.remove("hit"); void root.offsetWidth; root.classList.add("hit");
+  }
 
   // ---- Show / hide button (remembered in this browser) ----
   var hidden = false;
@@ -135,18 +171,24 @@
     bubbleTimer = setTimeout(function () { bubble.classList.remove("show"); }, ms || 3200);
   }
 
-  // ---- Punching: a soft jab, then a cross ----
+  // ---- Punching: a snappy jab, then a cross, with a POW on the cross ----
   var punching = false, resting = "guard";
   function combo(then) {
     if (reduceMotion) { moveTo(resting, 1); if (then) then(); return; }
     if (punching) { if (then) then(); return; }
     punching = true;
     root.classList.add("punching");
-    moveTo("jab", 190);
-    setTimeout(function () { moveTo("guard", 220, easeInOut); }, 210);
-    setTimeout(function () { moveTo("cross", 210); }, 400);
-    setTimeout(function () { moveTo(resting, 320, easeInOut); }, 630);
-    setTimeout(function () { punching = false; root.classList.remove("punching"); if (then) then(); }, 900);
+    moveTo("jab", 110);
+    setTimeout(function () { moveTo("guard", 150, easeOutQuad); }, 170);
+    setTimeout(function () { moveTo("cross", 120); }, 330);
+    setTimeout(function () { pow(POSES.cross.rear); }, 400);
+    setTimeout(function () { moveTo(resting, 220, easeOutQuad); }, 520);
+    setTimeout(function () {
+      punching = false; root.classList.remove("punching");
+      // if he reached a new section mid-combo, settle into the right pose
+      if (to !== POSES[resting]) moveTo(resting, 240, easeOutQuad);
+      if (then) then();
+    }, 760);
   }
 
   body.addEventListener("click", function () {
@@ -157,7 +199,7 @@
 
   // ---- Follow the scroll ----
   var sections = Array.prototype.slice.call(document.querySelectorAll("[data-section]"));
-  var current = null, moveTimer;
+  var current = null;
 
   function update() {
     var doc = document.documentElement;
@@ -182,12 +224,7 @@
     }
   }
 
-  window.addEventListener("scroll", function () {
-    root.classList.add("moving");
-    clearTimeout(moveTimer);
-    moveTimer = setTimeout(function () { root.classList.remove("moving"); }, 250);
-    update();
-  }, { passive: true });
+  window.addEventListener("scroll", update, { passive: true });
   window.addEventListener("resize", update);
 
   update();
