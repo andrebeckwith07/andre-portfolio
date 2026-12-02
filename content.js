@@ -15,7 +15,7 @@ window.SITE = {
 
   intro:
     "I'm a sophomore at Old Dominion University studying cybersecurity with a minor in Data Science. " +
-    "I like building labs that show how attacks really happen and how defenders catch them. " +
+    "I enjoy building labs that show how attacks really happen and how defenders catch them. " +
     "Outside of class, I run the ODU Boxing Club and coach boxers.",
 
   // Titles that shuffle in the terminal under your photo
