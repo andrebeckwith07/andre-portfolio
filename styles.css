@@ -164,9 +164,9 @@ a:hover .arrow, button:hover .arrow { transform: translate(2px, -2px); }
     linear-gradient(0deg, var(--bg) 0%, rgba(3, 9, 11, 0) 26%);
 }
 .hero-inner {
-  display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, min(20vw, 32vh), 300px);
-  grid-template-areas: "status status" "name portrait" "copy portrait" "stats stats";
-  column-gap: clamp(24px, 4vw, 64px); align-items: end;
+  display: grid; grid-template-columns: max-content calc(clamp(240px, min(24vw, 46vh), 380px) + clamp(32px, 4.5vw, 72px)) minmax(0, 1fr);
+  grid-template-areas: "status status status" "name portrait ." "copy portrait ." "stats stats stats";
+  column-gap: 0; align-items: end;
 }
 .status {
   grid-area: status; display: inline-flex; align-items: center; gap: 10px; justify-self: start;
@@ -181,8 +181,8 @@ a:hover .arrow, button:hover .arrow { transform: translate(2px, -2px); }
   font-family: var(--display); font-weight: 800; text-transform: uppercase;
   line-height: 0.84; letter-spacing: -0.005em; color: var(--text);
 }
-.hero .mega { grid-area: name; font-size: clamp(64px, min(10.2vw, 17vh), 168px); margin: 0 0 24px -0.03em; }
-.mega .line { display: block; overflow: hidden; padding-bottom: 0.04em; }
+.hero .mega { grid-area: name; font-size: clamp(64px, min(10.2vw, 17vh), 150px); margin: 0 0 24px -0.03em; }
+.mega .line { display: block; overflow: hidden; padding-bottom: 0.04em; white-space: nowrap; }
 .mega .line > span { display: block; }
 .mega .line:nth-child(2) > span { color: transparent; -webkit-text-stroke: 1.5px var(--text); }
 @supports not (-webkit-text-stroke: 1px black) { .mega .line:nth-child(2) > span { color: var(--text); } }
@@ -203,7 +203,7 @@ a:hover .arrow, button:hover .arrow { transform: translate(2px, -2px); }
 .social a:hover { color: var(--mint); }
 .social svg { width: 15px; height: 15px; fill: currentColor; }
 
-.portrait { grid-area: portrait; align-self: end; }
+.portrait { grid-area: portrait; align-self: end; padding-left: clamp(32px, 4.5vw, 72px); }
 .portrait-frame { position: relative; border-radius: 6px; overflow: hidden; background: var(--surface); aspect-ratio: 716 / 860; }
 .portrait-frame img { width: 100%; height: 100%; object-fit: cover; }
 .portrait-frame::after {
@@ -610,7 +610,7 @@ a:hover .arrow, button:hover .arrow { transform: translate(2px, -2px); }
   .status { font-size: 11px; letter-spacing: 0; margin-bottom: 16px; }
   .hero .mega { font-size: 15.2vw; margin-bottom: 22px; }
   .mega .line:nth-child(2) > span { -webkit-text-stroke-width: 1.2px; }
-  .portrait { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: end; margin-bottom: 22px; }
+  .portrait { padding-left: 0; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: end; margin-bottom: 22px; }
   .portrait figcaption { margin: 0 0 4px; font-size: 12px; line-height: 1.5; }
   .corner { width: 12px; height: 12px; }
   .corner.tl, .corner.tr { top: 6px; } .corner.bl, .corner.br { bottom: 6px; }
