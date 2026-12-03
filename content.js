@@ -240,6 +240,16 @@ window.SITE = {
       ]
     },
     {
+      role: "Team Lead",
+      org: "NSLC Cybersecurity Program, Johns Hopkins University",
+      date: "Summer 2024",
+      bullets: [
+        "Led an 8-person team, The Question Axers, through a hands-on IoT security project. I split up the work, kept everyone on track, and made sure we finished on time.",
+        "Did the research on how a smart bulb and a router get attacked, which guided what the team tested.",
+        "Built our slides and helped present what worked, what didn't, and how we'd improve. This program is why I chose cybersecurity."
+      ]
+    },
+    {
       role: "Camp Counselor",
       org: "Creative Summer at Holton-Arms School",
       place: "Bethesda, MD",
