@@ -34,13 +34,15 @@ window.SITE = {
     "Future Founder"
   ],
 
-  // Numbers count up when the page loads. Put the number in "count".
-  // "decimals" is how many decimal places. "suffix" goes after the number.
+  // The readout under the intro. Numbers count up when the page loads.
+  // "key" is the name on the left, "count" is the number, "decimals" is how many
+  // decimal places, "suffix" sits right after the number, and "after" is extra text.
+  // "meter" (0 to 1) shows a bar. "boxes" shows filled and empty squares.
   stats: [
-    { count: 3.71, decimals: 2, label: "GPA" },
-    { count: 36000, suffix: "+", label: "Failed logins caught in my SIEM lab" },
-    { count: 100, suffix: "+", label: "Boxing club members" },
-    { count: 2, label: "Certifications earned, 2 in progress" }
+    { key: "GPA", count: 3.71, decimals: 2, after: " / 4.00", meter: 3.71 / 4 },
+    { key: "SIEM lab: failed logins caught", count: 36000, suffix: "+" },
+    { key: "ODU Boxing Club members", count: 100, suffix: "+" },
+    { key: "Certifications", count: 2, after: " earned, 2 in progress", boxes: { done: 2, total: 4 } }
   ],
 
   links: {

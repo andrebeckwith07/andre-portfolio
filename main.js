@@ -84,7 +84,15 @@
   }
   $("stats").innerHTML = S.stats.map(function (s, i) {
     var start = s.count !== undefined ? fmt(reduceMotion ? s.count : 0, s) : esc(s.value);
-    return '<li><b data-i="' + i + '">' + start + "</b><span>" + esc(s.label) + "</span></li>";
+    var extra = "";
+    if (s.meter) extra = '<span class="meter" style="--fill:' + Math.min(1, s.meter) + '"><i></i></span>';
+    if (s.boxes) {
+      for (var k = 0; k < s.boxes.total; k++) extra += '<i class="box' + (k < s.boxes.done ? " on" : "") + '"></i>';
+      extra = '<span class="boxes">' + extra + "</span>";
+    }
+    return '<li><span class="k">' + esc(s.key || s.label) + '</span><span class="lead" aria-hidden="true"></span>' +
+      '<span class="v"><b data-i="' + i + '">' + start + "</b>" + (s.after ? '<span class="after">' + esc(s.after) + "</span>" : "") + "</span>" +
+      extra + "</li>";
   }).join("");
   function countUp() {
     if (reduceMotion) return;
@@ -107,7 +115,7 @@
   }
   if ("IntersectionObserver" in window) {
     var so = new IntersectionObserver(function (e) {
-      if (e[0].isIntersecting) { so.disconnect(); setTimeout(countUp, 250); }
+      if (e[0].isIntersecting) { so.disconnect(); $("stats").classList.add("live"); setTimeout(countUp, 250); }
     }, { threshold: 0.4 });
     so.observe($("stats"));
   } else { countUp(); }
