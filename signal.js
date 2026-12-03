@@ -141,6 +141,7 @@
           if (th.i >= th.path.length - 1) {
             var hub = nodes[th.path[th.path.length - 1]];
             hub.flash = 1;
+            if (!low) window.dispatchEvent(new CustomEvent("signal:block"));
             rings.push({ x: hub.x, y: hub.y, r: 4, life: 1, block: true });
             return false;
           }
@@ -299,4 +300,37 @@
       onScroll();
     }
   });
+
+  // ---------- Live network feed next to the photo (simulated) ----------
+  // Shows made-up events that match the map: blocked threats, alerts, normal traffic.
+  // The IPs come from ranges set aside for examples, so they aren't real people.
+  var list = document.getElementById("feed-list");
+  if (!list) return;
+  var MAX = 4;
+  function ip() { var r = ["203.0.113.", "198.51.100.", "192.0.2."]; return r[(Math.random() * 3) | 0] + ((Math.random() * 250 + 2) | 0); }
+  function lan() { return "10.0." + ((Math.random() * 20) | 0) + "." + ((Math.random() * 250 + 2) | 0); }
+  var BLOCKS = ["RDP brute force", "SSH login spray", "FTP:21 brute force", "port scan"];
+  var ALERTS = ["4625 failed logon x", "4625 failed logon x", "geo watchlist hit", "new admin account"];
+  var OKS = ["TLS 443 handshake", "DNS query", "Kerberos ticket", "Sentinel log sync"];
+  function pick(a) { return a[(Math.random() * a.length) | 0]; }
+  function stamp() { var d = new Date(); return d.toTimeString().slice(0, 8); }
+  function line(kind, text, animate) {
+    var li = document.createElement("li");
+    if (animate) li.className = "new";
+    var label = kind === "block" ? "BLOCK" : kind === "alert" ? "ALERT" : "OK";
+    li.innerHTML = '<span class="t">' + stamp() + '</span><span class="k-' + kind + '">' + label + "</span><span></span>";
+    li.lastChild.textContent = text;
+    list.insertBefore(li, list.firstChild);
+    while (list.children.length > MAX) list.removeChild(list.lastChild);
+  }
+  function block(animate) { line("block", pick(BLOCKS) + "  " + ip(), animate); }
+  function alertLine(animate) { var a = pick(ALERTS); line("alert", (a.slice(-1) === "x" ? a + ((Math.random() * 30 + 5) | 0) : a) + "  " + ip(), animate); }
+  function ok(animate) { line("ok", pick(OKS) + "  " + lan(), animate); }
+  [ok, alertLine, block, ok, alertLine].forEach(function (f) { f(false); });
+  if (reduce) return;
+  window.addEventListener("signal:block", function () { block(true); });
+  (function tick() {
+    if (!document.hidden && window.scrollY < window.innerHeight) (Math.random() < 0.35 ? alertLine : ok)(true);
+    setTimeout(tick, 1400 + Math.random() * 1600);
+  })();
 })();
