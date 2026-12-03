@@ -33,33 +33,48 @@
   }
 
   // ---------- Hero ----------
-  $("hero-name").textContent = S.name;
-  $("hero-role").textContent = S.role;
+  // The name is split into two lines that rise in one after the other
+  var nameParts = S.name.split(" ");
+  var nameLines = [nameParts[0], nameParts.slice(1).join(" ")];
+  $("hero-name").innerHTML = nameLines.map(function (l, i) {
+    return '<span class="line" aria-hidden="true"><span style="--i:' + i + '">' + esc(l) + "</span></span>";
+  }).join("");
+  $("hero-status").textContent = S.status || "";
   $("hero-intro").textContent = S.intro;
   $("headshot").src = S.headshot;
+  $("portrait-cap").textContent = S.portraitCaption || "";
   $("hero-social").innerHTML = socialLinks();
-  $("term-user").textContent = S.terminalUser + "@odu:";
+  ["nav-linkedin", "hero-linkedin", "resume-linkedin"].forEach(function (id) {
+    var a = $(id);
+    if (!a) return;
+    if (S.links.linkedin) a.href = S.links.linkedin; else a.remove();
+  });
+  if ($("nav-linkedin")) $("nav-linkedin").innerHTML = ICONS.linkedin;
 
-  // whoami: types a title, waits, erases it, then types the next one
+  // whoami: each title "decodes" out of random characters, holds, then the next one decodes
   var titles = S.whoami && S.whoami.length ? S.whoami : [S.role];
   var who = $("whoami");
-  if (reduceMotion) {
-    who.textContent = titles[0];
-  } else {
-    var ti = 0, ci = 0, erasing = false;
-    (function tick() {
-      var word = titles[ti];
-      if (!erasing) {
-        ci++;
-        who.textContent = word.slice(0, ci);
-        if (ci === word.length) { erasing = true; return setTimeout(tick, 1800); }
-        return setTimeout(tick, 55 + Math.random() * 45);
-      }
-      ci--;
-      who.textContent = word.slice(0, ci);
-      if (ci === 0) { erasing = false; ti = (ti + 1) % titles.length; return setTimeout(tick, 300); }
-      setTimeout(tick, 28);
-    })();
+  who.textContent = titles[0];
+  if (!reduceMotion) {
+    var glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+<>/";
+    var ti = 0;
+    var decode = function (word, done) {
+      var frame = 0, total = 18;
+      (function step() {
+        frame++;
+        var out = "";
+        for (var i = 0; i < word.length; i++) {
+          var settle = (i / word.length) * total * 0.7 + total * 0.3;
+          out += (frame >= settle || word[i] === " ") ? word[i] : glyphs[(Math.random() * glyphs.length) | 0];
+        }
+        who.textContent = out;
+        if (frame < total) setTimeout(step, 38); else { who.textContent = word; done(); }
+      })();
+    };
+    setTimeout(function next() {
+      ti = (ti + 1) % titles.length;
+      decode(titles[ti], function () { setTimeout(next, 2400); });
+    }, 3200);
   }
 
   // Stats that count up
@@ -101,6 +116,23 @@
   var H = S.headings || {};
   Object.keys(H).forEach(function (k) { var el = $("h-" + k); if (el) el.textContent = H[k]; });
 
+  // ---------- Phone menu ----------
+  var menuBtn = $("menu-btn");
+  function setMenu(open) {
+    document.body.classList.toggle("menu-open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  menuBtn.addEventListener("click", function () { setMenu(!document.body.classList.contains("menu-open")); });
+  document.querySelectorAll(".nav-links a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+
+  // Nav gets a solid background once you scroll past the top
+  var nav = $("top-nav");
+  function navState() { nav.classList.toggle("scrolled", window.scrollY > 24); }
+  window.addEventListener("scroll", navState, { passive: true });
+  navState();
+
   function chips(items, cls) {
     return items.map(function (t) { return '<li class="' + (cls || "") + '">' + esc(t) + "</li>"; }).join("");
   }
@@ -110,7 +142,7 @@
   $("about-text").innerHTML = A.paragraphs.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
   $("focus").innerHTML = chips(A.focus || []);
   $("skills").innerHTML = A.skills.map(function (g) {
-    return '<div class="skill-group"><p class="eyebrow">' + esc(g.group) + '</p><ul class="chips">' + chips(g.items) + "</ul></div>";
+    return '<div class="skill-group"><h3 class="skill-label">' + esc(g.group) + '</h3><ul class="chips">' + chips(g.items) + "</ul></div>";
   }).join("");
 
   // ---------- Media viewer (videos and full-size images) ----------
@@ -151,8 +183,8 @@
   $("resume-download").href = S.resumeFile;
 
   // ---------- 02 Projects ----------
-  $("project-list").innerHTML = S.projects.map(function (p) {
-    return '<article class="project reveal">' +
+  $("project-list").innerHTML = S.projects.map(function (p, i) {
+    return '<article class="project reveal' + (i === 0 ? " featured" : "") + '">' +
       '<div class="project-shot">' +
         '<div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>' + esc(p.window || p.title) + "</span></div>" +
         '<img loading="lazy" src="' + esc(p.image) + '" alt="' + esc(p.imageAlt || p.title) + '">' +
@@ -167,16 +199,18 @@
           (p.why ? '<p class="limits why">' + esc(p.why) + "</p>" : "") +
         "</details>" +
         '<div class="project-foot"><ul class="chips">' + chips(p.tags) + "</ul>" +
-        (p.repo ? '<a class="text-link" href="' + esc(p.repo) + '" target="_blank" rel="noopener">View on GitHub <span class="arrow">&#8599;</span></a>' : "") +
+        (p.repo ? '<a class="text-link" href="' + esc(p.repo) + '" target="_blank" rel="noopener">View on GitHub <span class="arrow" aria-hidden="true"></span></a>' : "") +
         "</div>" +
       "</div></article>";
   }).join("");
 
   // ---------- 03 Certifications ----------
+  var CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.8 8.2 7 10.4l4.3-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var CLOCK = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2.2"/><path d="M8 4.6V8l2.3 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   $("cert-list").innerHTML = S.certifications.map(function (c) {
     var earned = c.status === "earned";
     return '<div class="cert reveal ' + (earned ? "earned" : "progress") + '">' +
-      '<span class="status">' + (earned ? "Earned" : "In progress") + "</span>" +
+      '<span class="status">' + (earned ? CHECK : CLOCK) + (earned ? "Earned" : "In progress") + "</span>" +
       "<h3>" + esc(c.name) + "</h3>" +
       (c.note ? "<p>" + esc(c.note) + "</p>" : "") + "</div>";
   }).join("");
@@ -187,7 +221,7 @@
   // ---------- 04 Experience ----------
   $("experience-list").innerHTML = S.experience.map(function (j) {
     return '<div class="job reveal"><div class="when">' + esc(j.date) + (j.place ? "<small>" + esc(j.place) + "</small>" : "") + "</div>" +
-      "<div><h3>" + esc(j.role) + (j.org ? " <span>@ " + esc(j.org) + "</span>" : "") + "</h3>" +
+      "<div><h3>" + esc(j.role) + (j.org ? " <span>" + esc(j.org) + "</span>" : "") + "</h3>" +
       "<ul>" + bullets(j.bullets) + "</ul></div></div>";
   }).join("");
 
@@ -197,7 +231,7 @@
       '<div class="lead-row"><h3>' + esc(l.role) + '</h3><span class="lead-date">' + esc(l.date) + "</span></div>" +
       (l.org || l.place ? '<p class="org-line">' + esc(l.org || "") + (l.org && l.place ? " &middot; " : "") + esc(l.place || "") + "</p>" : "") +
       "<ul>" + bullets(l.bullets) + "</ul>" +
-      (l.link && l.link.url ? '<a class="text-link" href="' + esc(l.link.url) + '" target="_blank" rel="noopener">' + esc(l.link.label) + ' <span class="arrow">&#8599;</span></a>' : "") +
+      (l.link && l.link.url ? '<a class="text-link" href="' + esc(l.link.url) + '" target="_blank" rel="noopener">' + esc(l.link.label) + ' <span class="arrow" aria-hidden="true"></span></a>' : "") +
       "</div>";
   }).join("");
   $("honors").innerHTML = chips(A.honors);
@@ -236,8 +270,8 @@
     return '<div class="gallery reveal">' +
       '<div class="gallery-head"><div><h3>' + esc(g.title) + "</h3>" + (g.note ? "<p>" + esc(g.note) + "</p>" : "") + "</div>" +
       '<div class="gallery-nav"><span class="swipe-hint">Scroll for more</span>' +
-      '<button type="button" class="g-arrow" data-dir="-1" data-g="' + gi + '" aria-label="Scroll left">&larr;</button>' +
-      '<button type="button" class="g-arrow" data-dir="1" data-g="' + gi + '" aria-label="Scroll right">&rarr;</button></div></div>' +
+      '<button type="button" class="g-arrow" data-dir="-1" data-g="' + gi + '" aria-label="Scroll left"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '<button type="button" class="g-arrow" data-dir="1" data-g="' + gi + '" aria-label="Scroll right"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>' +
       '<div class="g-track" id="g-track-' + gi + '">' + items + "</div></div>";
   }).join("");
   document.addEventListener("click", function (e) {
@@ -282,7 +316,7 @@
         "</div></li>";
     }).join("");
     $("club").innerHTML = photoBtn +
-      '<div class="club-info"><p class="eyebrow">Club events</p><h3>' + esc(CE.title) + "</h3>" +
+      '<div class="club-info"><h3>' + esc(CE.title) + "</h3>" +
       (CE.note ? '<p class="club-note">' + esc(CE.note) + "</p>" : "") +
       '<ul class="club-events">' + evs + "</ul></div>";
   } else { $("club").remove(); }
@@ -301,29 +335,11 @@
   rows.push(["Resume", "Open the PDF", S.resumeFile, true]);
   $("contact-links").innerHTML = rows.map(function (r) {
     return '<a class="clink" href="' + esc(r[2]) + '"' + (r[3] ? ' target="_blank" rel="noopener"' : "") + ">" +
-      '<span class="eyebrow">' + esc(r[0]) + '</span><span class="clink-val">' + esc(r[1]) + '</span><span class="arrow">&#8599;</span></a>';
+      '<span class="clink-key">' + esc(r[0]) + '</span><span class="clink-val">' + esc(r[1]) + '</span><span class="arrow" aria-hidden="true"></span></a>';
   }).join("");
   $("footer-name").textContent = S.name;
   $("footer-signoff").textContent = C.signoff || "";
-  $("footer-text").textContent = "© " + new Date().getFullYear() + " · Norfolk, VA";
-
-  // ---------- Soft glow that follows the mouse ----------
-  var glow = $("cursor-glow");
-  if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
-    var gx = 0, gy = 0, queued = false;
-    window.addEventListener("pointermove", function (e) {
-      gx = e.clientX; gy = e.clientY;
-      glow.classList.add("on");
-      if (!queued) {
-        queued = true;
-        requestAnimationFrame(function () {
-          glow.style.transform = "translate(" + gx + "px," + gy + "px)";
-          queued = false;
-        });
-      }
-    }, { passive: true });
-    document.addEventListener("mouseleave", function () { glow.classList.remove("on"); });
-  }
+  $("footer-text").textContent = "© " + new Date().getFullYear() + " Andre Beckwith, Jr. · Norfolk, VA";
 
   // ---------- Progress bar at the top (fills as you scroll) ----------
   var bar = $("scroll-bar"), barQueued = false;
@@ -340,7 +356,7 @@
   setBar();
 
   // ---------- Scroll reveal ----------
-  document.querySelectorAll(".section-head, .about-grid").forEach(function (el) { el.classList.add("reveal"); });
+  document.querySelectorAll(".sec-head, .about-grid").forEach(function (el) { el.classList.add("reveal"); });
   if ("IntersectionObserver" in window && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
