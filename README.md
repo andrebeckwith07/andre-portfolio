@@ -7,7 +7,7 @@ A one-page portfolio built with plain HTML, CSS, and JavaScript. Nothing to inst
 - `content.js`: **all the words on the site.** Edit this one to change text, links, or what the boxer says
 - `styles.css`: colors, fonts, and layout
 - `main.js`: builds the page from `content.js`
-- `signal.js`: the moving green and blue wave at the top of the page and behind Contact
+- `signal.js`: the live network map (moving packets, blocked threats) at the top of the page and behind Contact
 - `monarch.js`: Mini Monarch, the little boxer who follows you down the page
 - `Andre-Beckwith-Resume.pdf`: the resume the "View Resume" buttons open
 - `assets/`: images and videos (`assets/videos`)
