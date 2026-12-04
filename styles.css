@@ -773,3 +773,48 @@ a:hover .arrow, button:hover .arrow { transform: translate(2px, -2px); }
   .js .reveal, .js .sec-head.reveal .sec-title, .js .sec-head.reveal .sec-sub { opacity: 1; transform: none; clip-path: none; }
   .signal { opacity: 1; }
 }
+
+/* ---------- Compact project cards (Dec 4: Andre asked for a smaller Projects section) ---------- */
+.projects { gap: 16px; }
+.project-body { gap: 8px; padding: 18px 22px 20px; }
+.project h3 { font-size: 21px; }
+.project .summary { font-size: 15px; line-height: 1.55; }
+.more { padding-top: 8px; }
+.more summary { font-size: 14px; }
+.project-foot { padding-top: 4px; gap: 10px; }
+.project-foot .chips { gap: 6px; }
+.project-foot .chips li { font-size: 11.5px; padding: 5px 8px; }
+.project-foot .chips li:nth-child(n+4) { display: none; }
+.shot-bar { height: 30px; font-size: 11px; }
+@media (min-width: 761px) {
+  /* side by side: picture on the left, words on the right */
+  .project { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); }
+  .project-shot { border-bottom: 0; border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+  /* the words set the card height; the picture fills its side */
+  .project-shot { min-height: 220px; }
+  .project-shot img, .project.featured .project-shot img {
+    position: absolute; left: 0; right: 0; top: 30px; bottom: 0;
+    width: 100%; height: calc(100% - 30px); min-height: 0; object-position: center top;
+  }
+  .project.featured { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .project.featured .project-shot { border-bottom: 0; border-right: 1px solid var(--line); }
+  .project.featured .project-shot { min-height: 280px; }
+  .project.featured .project-body { padding: 24px 26px; }
+  .project.featured h3 { font-size: clamp(24px, 2.2vw, 30px); }
+}
+@media (min-width: 761px) and (max-width: 1199px) {
+  /* not enough room for two side-by-side cards: one per row */
+  .projects { grid-template-columns: 1fr; }
+  .project, .project.featured { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+}
+@media (max-width: 760px) {
+  .project-shot img { height: 140px; }
+  .project.featured .project-shot img { height: 160px; }
+  .project-body, .project.featured .project-body { padding: 16px 16px 18px; }
+  .project h3 { font-size: 19px; }
+  .project .summary { font-size: 14.5px; }
+  .project-shot img { height: 128px; }
+  /* tags take too much room on a phone; the GitHub link stays */
+  .project-foot .chips { display: none; }
+  .project-foot { padding-top: 0; }
+}
