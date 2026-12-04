@@ -1036,3 +1036,10 @@ a:hover .arrow, button:hover .arrow { transform: translate(2px, -2px); }
   .project-shot, .project.featured .project-shot { height: auto; aspect-ratio: auto; }
   .shot-zoom { position: relative; top: auto; display: block; height: 0; padding-top: 50%; }
 }
+/* cards in a row match heights; while one is opened, the others keep their own size */
+.projects { align-items: stretch; }
+.projects:has(details[open]) { align-items: start; }
+@media (min-width: 761px) {
+  /* an opened card keeps its picture the same size instead of stretching it */
+  .project:has(details[open]) .project-shot { align-self: start; height: 320px; }
+}
