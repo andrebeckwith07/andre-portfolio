@@ -270,6 +270,29 @@ a:hover .arrow, button:hover .arrow { transform: translate(2px, -2px); }
 .box { width: 10px; height: 10px; border-radius: 2px; border: 1px solid var(--blue); }
 .box.on { background: var(--mint); border-color: var(--mint); }
 
+/* Desktop: the readout gets the same stacked look as phones, in four bold columns */
+@media (min-width: 761px) {
+  .readout { margin-top: 18px; border-color: rgba(68, 240, 176, 0.38); background: rgba(4, 16, 15, 0.82); box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.9); }
+  .readout-head { background: var(--mint-soft); border-bottom-color: rgba(68, 240, 176, 0.25); color: var(--text); font-size: 12.5px; padding: 8px 22px; }
+  .readout-ok { color: var(--mint); }
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 0; padding: 0; }
+  .stats li {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+    padding: 14px 22px 16px; font-size: 12px; border-top: 0 !important; min-width: 0;
+  }
+  .stats li + li { border-left: 1px dashed rgba(68, 240, 176, 0.22); }
+  .stats .k { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; color: var(--text-2); }
+  .stats .lead { display: none; }
+  .stats .v { white-space: nowrap; font-size: 12px; }
+  .stats b { font-size: clamp(26px, 2.4vw, 34px); letter-spacing: -0.03em; line-height: 1; margin-right: 6px; }
+  .stats .meter { width: 100%; max-width: 180px; margin-top: 2px; }
+  .stats .boxes { margin-top: 2px; }
+  .box { width: 11px; height: 11px; }
+  .hero { padding-top: 90px; }
+  .hero .mega { margin-bottom: 18px; }
+}
+@media (min-width: 761px) and (max-width: 1180px) { .stats .k { white-space: normal; } }
+
 /* Hero entrance: one choreographed sequence */
 .js .nav { animation: fade-in .7s var(--ease) .05s both; }
 .js .status { animation: rise .8s var(--ease-out) .15s both; }

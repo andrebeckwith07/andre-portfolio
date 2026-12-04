@@ -42,7 +42,7 @@ window.SITE = {
     { key: "GPA", count: 3.71, decimals: 2, after: " / 4.00", meter: 3.71 / 4 },
     { key: "SIEM lab: failed logins caught", count: 36000, suffix: "+" },
     { key: "ODU Boxing Club members", count: 100, suffix: "+" },
-    { key: "Certifications", count: 2, after: " earned, 2 in progress", boxes: { done: 2, total: 4 } }
+    { key: "Certifications", count: 2, after: "earned, 2 in progress", boxes: { done: 2, total: 4 } }
   ],
 
   links: {
