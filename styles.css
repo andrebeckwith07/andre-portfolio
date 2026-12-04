@@ -1025,11 +1025,9 @@ a:hover .arrow, button:hover .arrow { transform: translate(2px, -2px); }
   .closer { gap: 22px; }
   .clink { padding: 10px 2px; }
 }
-@media (min-width: 1200px) {
-  .project.on-top { grid-template-columns: 1fr; }
-  .project.on-top .project-shot { border-right: 0; border-bottom: 1px solid var(--line); min-height: 0; height: auto; }
-  .project.on-top .shot-zoom { position: relative; top: 0; aspect-ratio: 2 / 1; } /* matches the 2:1 picture, so nothing is cut */
-}
 @media (max-width: 760px) {
   .project-shot, .project.featured .project-shot { height: auto; aspect-ratio: 2 / 1; }
+}
+@media (min-width: 1200px) {
+  .project:not(.featured) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
