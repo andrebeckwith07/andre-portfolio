@@ -196,7 +196,7 @@
     <p id="video-title"></p>
   </dialog>
 
-  <!-- Mini Monarch, the little boxer that follows you -->
+  <!-- Mini Monarch, the little boxer that follows you (the AI robot on computers) -->
   <div class="monarch" id="monarch" aria-hidden="true">
     <div class="monarch-bubble" id="monarch-bubble"></div>
     <div class="monarch-body" id="monarch-body" title="Click me"></div>
@@ -207,5 +207,13 @@
   <script src="main.js"></script>
   <script src="signal.js"></script>
   <script src="monarch.js"></script>
+  <!-- AI robot for computers: three.js only downloads on wide screens with a mouse -->
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+  <script type="module" src="robot.js"></script>
 </body>
 </html>

@@ -8,7 +8,8 @@ A one-page portfolio built with plain HTML, CSS, and JavaScript. Nothing to inst
 - `styles.css`: colors, fonts, and layout
 - `main.js`: builds the page from `content.js`
 - `signal.js`: the live network map (moving packets, blocked threats) at the top of the page and behind Contact
-- `monarch.js`: Mini Monarch, the little boxer who follows you down the page
+- `monarch.js`: Mini Monarch, the little boxer who follows you down the page (on phones and tablets)
+- `robot.js`: the 3D AI robot that takes the boxer's place on computers. Its head and eyes follow the mouse. It loads three.js only on computers. Its lines are under `robot` in `content.js`
 - `Andre-Beckwith-Resume.pdf`: the resume the "View Resume" buttons open
 - `assets/`: images and videos (`assets/videos`)
 

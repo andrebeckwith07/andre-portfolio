@@ -13,6 +13,34 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduceMotion) root.classList.add("still");
 
+  // ---- On computers (wide screen + mouse) the AI robot from robot.js takes
+  // his place. Phones and tablets keep the boxer. If the robot can't load,
+  // the boxer shows up instead.
+  var ROBOT_SCREEN = "(min-width: 981px) and (hover: hover) and (pointer: fine)";
+  var robotMode = false, waiting = false;
+  if (window.matchMedia(ROBOT_SCREEN).matches && "noModule" in HTMLScriptElement.prototype) {
+    waiting = true;
+    root.dataset.robot = "want";
+    root.classList.add("robot-wait");
+    window.addEventListener("robot:ready", function () { settle(true); }, { once: true });
+    window.addEventListener("robot:fail", function () { settle(false); }, { once: true });
+    setTimeout(function () { settle(false); }, 9000);
+  }
+  function settle(isRobot) {
+    if (!waiting) return;
+    waiting = false;
+    root.dataset.robot = isRobot ? "on" : "off";
+    root.classList.remove("robot-wait");
+    if (isRobot) {
+      robotMode = true;
+      root.classList.add("is-robot");
+      if (window.SITE && window.SITE.robot) LINES = window.SITE.robot;
+    }
+    applyHidden();
+    update();
+    say(LINES[current] || LINES.top, 3600);
+  }
+
   var C = {
     ink: "#0d1424",                          // the comic outline color
     skin: "#b5753f", skinShade: "#965c2e",   // caramel
@@ -151,7 +179,8 @@
   try { hidden = localStorage.getItem("monarchHidden") === "1"; } catch (e) {}
   function applyHidden() {
     root.classList.toggle("hidden", hidden);
-    toggle.textContent = hidden ? "Show boxer" : "Hide boxer";
+    var who = robotMode ? "robot" : "boxer";
+    toggle.textContent = (hidden ? "Show " : "Hide ") + who;
   }
   applyHidden();
   toggle.addEventListener("click", function () {
@@ -194,6 +223,7 @@
   body.addEventListener("click", function () {
     var c = LINES.clicks || [];
     combo();
+    window.dispatchEvent(new CustomEvent("monarch:poke"));
     if (c.length) say(c[Math.floor(Math.random() * c.length)], 2200);
   });
 
@@ -205,8 +235,11 @@
     var doc = document.documentElement;
     var max = Math.max(1, doc.scrollHeight - window.innerHeight);
     var progress = Math.min(1, Math.max(0, window.scrollY / max));
-    var topMin = 90, topMax = window.innerHeight - 170;
-    root.style.top = Math.round(topMin + progress * (topMax - topMin)) + "px";
+    if (robotMode) placeRobot(progress);
+    else {
+      var topMin = 90, topMax = window.innerHeight - 170;
+      root.style.top = Math.round(topMin + progress * (topMax - topMin)) + "px";
+    }
 
     var found = sections[0];
     sections.forEach(function (s) {
@@ -220,7 +253,36 @@
       resting = name === "contact" ? "point" : "guard";
       root.classList.toggle("at-contact", name === "contact");
       if (first) { if (resting !== "guard") moveTo(resting, 1); }
-      else combo(function () { if (current === name) say(LINES[name]); });
+      else {
+        window.dispatchEvent(new CustomEvent("monarch:combo"));
+        combo(function () { if (current === name) say(LINES[name]); });
+      }
+    }
+  }
+
+  // The robot sits big in the empty space right of the photo at the top,
+  // then shrinks into the corner and follows you down the page.
+  var COMPACT = 104;
+  function placeRobot(progress) {
+    var frame = document.querySelector(".portrait-frame");
+    var fr = frame ? frame.getBoundingClientRect() : null;
+    var frameRight = fr ? fr.right : window.innerWidth - 180;
+    var gutter = window.innerWidth - frameRight;
+    var w = Math.round(Math.max(120, Math.min(230, gutter - 20)));
+    root.style.setProperty("--rw", w + "px");
+    var compact = window.scrollY > window.innerHeight * 0.45;
+    root.classList.toggle("compact", compact);
+    var scale = compact ? COMPACT / w : 1;
+    root.style.setProperty("--rs", scale.toFixed(3));
+    if (compact) {
+      var h = COMPACT * 1.3;
+      var topMin = 90, topMax = window.innerHeight - h - 64;
+      root.style.top = Math.round(topMin + progress * (topMax - topMin)) + "px";
+      root.style.right = "16px";
+    } else {
+      var heroTop = fr ? fr.top + window.scrollY : 140;
+      root.style.top = Math.round(Math.max(90, heroTop)) + "px";
+      root.style.right = Math.round(Math.max(8, (gutter - w) / 2)) + "px";
     }
   }
 
@@ -228,5 +290,5 @@
   window.addEventListener("resize", update);
 
   update();
-  setTimeout(function () { if (current === "top") say(LINES.top, 3600); }, 1200);
+  setTimeout(function () { if (!waiting && current === "top") say(LINES.top, 3600); }, 1200);
 })();
