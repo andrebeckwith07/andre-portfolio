@@ -2,8 +2,9 @@
 // monarch.js decides if this screen gets the robot (wide screen + a mouse)
 // and marks #monarch with data-robot="want". Phones keep Mini Monarch.
 // three.js only downloads on those screens, after the page has loaded.
-// The robot's head and eyes follow your cursor, it floats, blinks,
-// waves when you click it, and runs a quick scan when you reach a new section.
+// It's a boxer bot: gloves, headgear and a title belt. Its head and eyes
+// follow your cursor, it bounces in its guard, blinks, and throws a
+// jab-cross when you click it or reach a new section.
 
 const root = document.getElementById("monarch");
 const holder = document.getElementById("monarch-body");
@@ -57,7 +58,7 @@ function build(THREE, RoundedBoxGeometry, RoomEnvironment) {
   pmrem.dispose();
 
   const camera = new THREE.PerspectiveCamera(27, 1 / 1.3, 0.1, 50);
-  camera.position.set(0, 0.35, 7.4);
+  camera.position.set(0, 0.35, 8);
   camera.lookAt(0, 0.3, 0);
 
   // ---------- Colors and materials (site palette) ----------
@@ -77,6 +78,13 @@ function build(THREE, RoundedBoxGeometry, RoomEnvironment) {
   const chestMat = glow(MINT);
   const thrustMat = glow(MINT);
   const earMat = glow(BLUE);
+  const gloveMat = new THREE.MeshPhysicalMaterial({
+    color: 0x0fb377, roughness: 0.3, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 0.55
+  });
+  const padMat = new THREE.MeshPhysicalMaterial({
+    color: 0x123a55, roughness: 0.45, metalness: 0.1, clearcoat: 0.6, clearcoatRoughness: 0.3, envMapIntensity: 0.8
+  });
+  const plateMat = new THREE.MeshStandardMaterial({ color: 0xcfe9e1, roughness: 0.18, metalness: 1, envMapIntensity: 1.2 });
   const scanMat = new THREE.MeshBasicMaterial({ color: MINT.clone(), transparent: true, opacity: 0, toneMapped: false });
 
   const rbox = (w, h, d, r, mat, seg = 4) => new THREE.Mesh(new RoundedBoxGeometry(w, h, d, seg, r), mat);
@@ -101,9 +109,22 @@ function build(THREE, RoundedBoxGeometry, RoomEnvironment) {
     robot.add(d);
     dots.push(d);
   }
-  const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.4, 0.08, 40), gunmetal);
-  belt.position.y = -0.47;
+  // championship belt
+  const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.47, 0.43, 0.17, 40), padMat);
+  belt.position.y = -0.36;
   robot.add(belt);
+  const plate = rbox(0.44, 0.27, 0.06, 0.07, plateMat, 3);
+  plate.position.set(0, -0.36, 0.44);
+  robot.add(plate);
+  const gem = new THREE.Mesh(new THREE.CircleGeometry(0.06, 24), glow(MINT));
+  gem.position.set(0, -0.36, 0.474);
+  robot.add(gem);
+  [-1, 1].forEach((s) => {
+    const side = rbox(0.12, 0.19, 0.04, 0.04, plateMat, 2);
+    side.position.set(s * 0.32, -0.36, 0.4);
+    side.rotation.y = s * 0.5;
+    robot.add(side);
+  });
 
   // neck
   const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.19, 0.22, 24), gunmetal);
@@ -140,43 +161,77 @@ function build(THREE, RoundedBoxGeometry, RoomEnvironment) {
   scanBar.position.set(0, 0.49, 0.508);
   headPivot.add(scanBar);
 
+  // boxing headgear: top pad, brow pad and padded ear guards
+  const topPad = rbox(1.2, 0.2, 0.86, 0.09, padMat, 4);
+  topPad.position.set(0, 1.0, -0.02);
+  headPivot.add(topPad);
+  const brow = rbox(1.12, 0.12, 0.12, 0.05, padMat, 3);
+  brow.position.set(0, 0.88, 0.44);
+  headPivot.add(brow);
   [-1, 1].forEach((s) => {
-    const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.12, 32), gunmetal);
+    const strap = rbox(0.1, 0.8, 0.3, 0.04, padMat, 2);
+    strap.position.set(s * 0.67, 0.62, 0);
+    headPivot.add(strap);
+    const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.16, 32), padMat);
     ear.rotation.z = Math.PI / 2;
-    ear.position.set(s * 0.69, 0.5, 0);
+    ear.position.set(s * 0.72, 0.46, 0.02);
     headPivot.add(ear);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.018, 10, 32), earMat);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.02, 10, 32), earMat);
     ring.rotation.y = Math.PI / 2;
-    ring.position.set(s * 0.752, 0.5, 0);
+    ring.position.set(s * 0.805, 0.46, 0.02);
     headPivot.add(ring);
   });
 
-  const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.03, 0.3, 12), gunmetal);
-  stalk.position.y = 1.13;
+  const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.03, 0.22, 12), gunmetal);
+  stalk.position.y = 1.2;
   headPivot.add(stalk);
-  const tip = new THREE.Mesh(new THREE.SphereGeometry(0.075, 24, 16), tipMat);
-  tip.position.y = 1.31;
+  const tip = new THREE.Mesh(new THREE.SphereGeometry(0.07, 24, 16), tipMat);
+  tip.position.y = 1.34;
   headPivot.add(tip);
 
-  // arms (pivot at the shoulder). Index 0 is on the left of the screen.
+  // arms: shoulder and elbow joints, boxing gloves on the end.
+  // Index 0 (left of the screen) is the lead hand that jabs.
   const arms = [-1, 1].map((s) => {
     const pivot = new THREE.Group();
     pivot.position.set(s * 0.66, 0.24, 0);
+    pivot.rotation.order = "YXZ"; // swing forward first, then turn in
     robot.add(pivot);
     const shoulder = new THREE.Mesh(new THREE.SphereGeometry(0.17, 24, 16), gunmetal);
     pivot.add(shoulder);
-    const upper = rbox(0.24, 0.58, 0.26, 0.11, ceramic, 3);
-    upper.position.y = -0.33;
+    const upper = rbox(0.22, 0.4, 0.24, 0.1, ceramic, 3);
+    upper.position.y = -0.2;
     pivot.add(upper);
-    const band = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.016, 8, 28), chestMat);
+    const elbow = new THREE.Group();
+    elbow.position.y = -0.4;
+    pivot.add(elbow);
+    const joint = new THREE.Mesh(new THREE.SphereGeometry(0.11, 20, 14), gunmetal);
+    elbow.add(joint);
+    const fore = rbox(0.2, 0.3, 0.22, 0.09, ceramic, 3);
+    fore.position.y = -0.16;
+    elbow.add(fore);
+    const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.1, 28), ceramic);
+    cuff.position.y = -0.34;
+    elbow.add(cuff);
+    const band = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.014, 8, 28), chestMat);
     band.rotation.x = Math.PI / 2;
-    band.position.y = -0.5;
-    pivot.add(band);
-    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.145, 24, 16), gunmetal);
-    hand.position.y = -0.72;
-    pivot.add(hand);
-    return { pivot, s, rest: s * 0.14 };
+    band.position.y = -0.3;
+    elbow.add(band);
+    const glove = new THREE.Group();
+    glove.position.y = -0.53;
+    elbow.add(glove);
+    const fist = new THREE.Mesh(new THREE.SphereGeometry(0.2, 32, 24), gloveMat);
+    fist.scale.set(1, 1.12, 1.05);
+    glove.add(fist);
+    const thumb = new THREE.Mesh(new THREE.SphereGeometry(0.085, 20, 14), gloveMat);
+    thumb.scale.set(1, 1.5, 1);
+    thumb.position.set(-s * 0.15, 0.04, 0.08);
+    glove.add(thumb);
+    return { pivot, elbow, s };
   });
+  // poses: [shoulder forward, shoulder turn-in, elbow bend]
+  const GUARD = (s) => [-0.95, -s * 0.6, -1.85];
+  // punches fly toward the page (left of the screen), where the visitor is reading
+  const PUNCH = (s) => [-1.4, s < 0 ? -0.4 : -0.62, -0.05];
 
   // hover thruster instead of legs
   const thruster = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.2, 0.2, 32), gunmetal);
@@ -242,9 +297,10 @@ function build(THREE, RoundedBoxGeometry, RoomEnvironment) {
   window.addEventListener("blur", () => { hasMouse = false; });
 
   // ---------- Reactions ----------
-  let waveStart = -1, scanStart = -1, nextBlink = 2, blinkStart = -1, doubleBlink = false;
-  window.addEventListener("monarch:poke", () => { waveStart = clock; scanStart = clock; });
-  window.addEventListener("monarch:combo", () => { scanStart = clock; });
+  let comboStart = -1, happyUntil = -1, scanStart = -1, nextBlink = 2, blinkStart = -1, doubleBlink = false;
+  function throwCombo() { if (comboStart < 0) comboStart = clock; }
+  window.addEventListener("monarch:poke", () => { throwCombo(); happyUntil = clock + 1.4; });
+  window.addEventListener("monarch:combo", () => { throwCombo(); scanStart = clock; });
 
   const cur = { yaw: -0.3, pitch: 0.05, bodyYaw: -0.1, ex: -0.02, ey: 0, x: 0, y: 0 };
   let clock = 0, last = performance.now();
@@ -283,28 +339,33 @@ function build(THREE, RoundedBoxGeometry, RoomEnvironment) {
     eyes.position.x = cur.ex;
     eyes.position.y = 0.53 + cur.ey;
 
-    // float
-    const bob = Math.sin(t * 1.8) * 0.07;
+    // float, bouncing on its toes like a boxer
+    const bob = Math.sin(t * 3.4) * 0.06;
     robot.position.set(cur.x, bob + cur.y, 0);
     shadow.scale.setScalar(1 - bob * 1.6);
     shadow.material.opacity = 0.85 - bob * 2;
 
-    // arms sway, or wave after a click
-    arms.forEach((a, i) => {
-      a.pivot.rotation.z = a.rest + Math.sin(t * 1.8 + i * 1.3) * 0.05;
-      a.pivot.rotation.x = Math.sin(t * 1.8 + i) * 0.06;
-    });
-    let happy = 0;
-    if (waveStart >= 0) {
-      const w = t - waveStart;
-      if (w > 1.6) waveStart = -1;
-      else {
-        const up = Math.min(1, w / 0.25) * Math.min(1, (1.6 - w) / 0.3);
-        const arm = arms[0];
-        arm.pivot.rotation.z = arm.rest + up * (-2.5 + Math.sin(w * 14) * 0.32);
-        happy = up;
-      }
+    // guard stance, or a jab-cross combo
+    let jab = 0, cross = 0;
+    if (comboStart >= 0) {
+      const c = t - comboStart;
+      const hit = (start, len) => { const x = (c - start) / len; return x <= 0 || x >= 1 ? 0 : Math.sin(x * Math.PI); };
+      jab = hit(0, 0.3);
+      cross = hit(0.32, 0.36);
+      if (c > 0.75) comboStart = -1;
     }
+    arms.forEach((a, i) => {
+      const g = GUARD(a.s), p = PUNCH(a.s);
+      const k = i === 0 ? jab : cross;
+      const sway = Math.sin(t * 3.4 + i * Math.PI) * 0.06;
+      a.pivot.rotation.x = g[0] + (p[0] - g[0]) * k + sway;
+      a.pivot.rotation.y = g[1] + (p[1] - g[1]) * k;
+      a.pivot.rotation.z = a.s * 0.12;
+      a.elbow.rotation.x = g[2] + (p[2] - g[2]) * k;
+    });
+    // twist the body into each punch
+    robot.rotation.y += (cross - jab) * 0.28;
+    const happy = t < happyUntil ? Math.min(1, (happyUntil - t) / 0.3) : 0;
 
     // blink (sometimes twice)
     if (t > nextBlink && blinkStart < 0) { blinkStart = t; }

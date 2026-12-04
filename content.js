@@ -358,21 +358,21 @@ window.SITE = {
   // What the AI robot says on computers (it takes the boxer's place there).
   // Same idea as the boxer: one line per section, plus lines for clicks.
   robot: {
-    top: "Hi, I'm Andre's AI sidekick. Move your mouse and I'll follow it.",
-    resume: "Scan complete. This resume checks out.",
-    about: "Cybersecurity at ODU, minor in Data Science.",
-    projects: "Real labs, real logs. Take a look.",
-    certifications: "Security+ passed on the first try.",
+    top: "Hi, I'm Andre's boxer bot. Move your mouse, I'll keep my eyes on you.",
+    resume: "Here's the whole fight card. Scan complete.",
+    about: "Round 1: meet Andre. Cybersecurity at ODU.",
+    projects: "Jab, cross! Real labs, real logs.",
+    certifications: "Security+ on the first try. Belt earned.",
     experience: "Real jobs, real systems.",
-    leadership: "He also runs the ODU Boxing Club. Respect.",
+    leadership: "He runs the ODU Boxing Club. My kind of guy.",
     galleries: "Swipe through these!",
-    contact: "Ready to reach out? Hit that email button.",
+    contact: "Go ahead, hit that email button!",
     clicks: [
-      "Threat blocked. You're safe.",
-      "Access granted. Hi!",
+      "Hands up, firewall up.",
+      "Threat blocked. Keep your guard up.",
+      "Strong passwords, strong guard.",
       "Patch early, patch often.",
-      "Strong passwords only, please.",
-      "Running a quick scan... all clear."
+      "One more round!"
     ]
   }
 };
