@@ -50,6 +50,9 @@
     if (S.links.linkedin) a.href = S.links.linkedin; else a.remove();
   });
   if ($("nav-linkedin")) $("nav-linkedin").innerHTML = ICONS.linkedin;
+  if (S.links.email) { $("nav-email").href = "mailto:" + S.links.email; $("nav-email").innerHTML = ICONS.email; } else { $("nav-email").remove(); }
+  // Email and LinkedIn also show at the bottom of the phone menu
+  $("menu-extra").innerHTML = socialLinks();
 
   // whoami: each title "decodes" out of random characters, holds, then the next one decodes
   var titles = S.whoami && S.whoami.length ? S.whoami : [S.role];
