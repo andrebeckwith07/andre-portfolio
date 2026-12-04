@@ -198,7 +198,8 @@
     return '<article class="project reveal' + (i === 0 ? " featured" : "") + '">' +
       '<div class="project-shot">' +
         '<div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>' + esc(p.window || p.title) + "</span></div>" +
-        '<img loading="lazy" src="' + esc(p.image) + '" alt="' + esc(p.imageAlt || p.title) + '">' +
+        '<button class="shot-zoom" type="button" data-m="' + (media.push({ type: "image", src: p.image, caption: p.title }) - 1) + '" aria-label="See the full picture for ' + esc(p.title) + '">' +
+        '<img loading="lazy" src="' + esc(p.image) + '" alt="' + esc(p.imageAlt || p.title) + '"></button>' +
       "</div>" +
       '<div class="project-body">' +
         '<div class="project-meta"><span>' + esc(p.kind || "") + "</span><span>" + esc(p.date) + "</span></div>" +
