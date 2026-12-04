@@ -204,7 +204,6 @@ window.SITE = {
     {
       role: "Cashier",
       org: "Safeway",
-      place: "Fort Washington, MD",
       date: "Nov 2023 - Jul 2025",
       bullets: [
         "Used the point-of-sale system every day and handled cash and card payments securely.",

@@ -775,7 +775,7 @@ a:hover .arrow, button:hover .arrow { transform: translate(2px, -2px); }
 }
 
 /* ---------- Compact project cards (Dec 4: Andre asked for a smaller Projects section) ---------- */
-.projects { gap: 16px; }
+.projects { gap: 16px; align-items: start; } /* opening one card never stretches its neighbor */
 .project-body { gap: 8px; padding: 18px 22px 20px; }
 .project h3 { font-size: 21px; }
 .project .summary { font-size: 15px; line-height: 1.55; }
