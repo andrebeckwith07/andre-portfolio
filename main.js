@@ -350,7 +350,7 @@
   }).join("");
   $("footer-name").textContent = S.name;
   $("footer-signoff").textContent = C.signoff || "";
-  $("footer-text").textContent = "© " + new Date().getFullYear() + " Andre Beckwith, Jr." + (S.location ? " · " + S.location : "");
+  $("footer-text").innerHTML = "© " + new Date().getFullYear() + " Andre Beckwith, Jr." + (S.location ? ' · <span class="nowrap">' + esc(S.location) + "</span>" : "");
 
   // ---------- Progress bar at the top (fills as you scroll) ----------
   var bar = $("scroll-bar"), barQueued = false;

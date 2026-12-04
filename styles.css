@@ -919,3 +919,22 @@ a:hover .arrow, button:hover .arrow { transform: translate(2px, -2px); }
   .clink { grid-template-columns: 76px minmax(0, 1fr) auto; padding: 12px 2px; }
   .clink-val { font-size: 14.5px; }
 }
+
+/* ---------- Phone layout fixes (Dec 4) ---------- */
+.nowrap { white-space: nowrap; }
+.contact-title > span:first-child { text-wrap: balance; }
+@media (max-width: 760px) {
+  .resume-card { grid-template-columns: 1fr; gap: 22px; padding: 20px; }
+  .resume-thumb { max-width: 150px; justify-self: start; }
+  .resume-info .sec-title { font-size: clamp(40px, 12vw, 52px); }
+  .resume-info .sec-sub { font-size: 15px; max-width: none; margin-bottom: 18px; }
+  .resume-info .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .resume-info .actions .btn { width: 100%; height: 48px; padding: 0 14px; font-size: 14.5px; justify-content: center; }
+  .resume-info .actions .btn-solid { grid-column: 1 / -1; }
+  .clink { grid-template-columns: 72px minmax(0, 1fr) auto; gap: 10px; padding: 13px 2px; }
+  .clink-key { grid-column: auto; font-size: 11px; }
+  .clink-val { font-size: 14.5px; overflow-wrap: normal; word-break: normal; }
+  .closer-links { margin-top: 8px; }
+  /* dates always sit under the role, so every card lines up the same */
+  .lead-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
