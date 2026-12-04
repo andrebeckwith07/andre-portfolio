@@ -93,6 +93,7 @@ window.SITE = {
       kind: "Personal project",
       date: "Jun 2026",
       image: "assets/images/siem-attack-map.jpg",
+      imageFocus: "center 35%", // which part of the picture to keep when it gets cropped
       imageAlt: "My Microsoft Sentinel attack map showing where real attacks came from",
       wide: true,
       summary: "A honeypot in the cloud that caught real attackers and put them on a live world map.",
@@ -111,6 +112,7 @@ window.SITE = {
       kind: "Class project (CYSE 250)",
       date: "Oct 2026",
       image: "assets/images/cornerlink.png",
+      imageFocus: "center 40%",
       imageAlt: "CornerLink diagram: three boxer clients connect to a server on port 5555",
       summary: "A Python boxing coaching app. A coach runs the server, and boxers connect from their own client.",
       bullets: [
@@ -129,6 +131,7 @@ window.SITE = {
       kind: "",
       date: "Oct 2026",
       image: "assets/images/ad-lab-solo.png",
+      imageFocus: "center top",
       imageAlt: "Active Directory lab steps on sticky notes: build the VM, install AD DS, add users, delegate and test",
       summary: "A Windows Server 2022 domain built from scratch to practice managing users, groups, and passwords.",
       bullets: [
@@ -146,6 +149,8 @@ window.SITE = {
       kind: "Johns Hopkins NSLC, team lead",
       date: "Aug 2024",
       image: "assets/images/iot-security.svg",
+      imageFocus: "center bottom",
+      imageOnTop: true, // wide picture: show it across the top of the card on computers
       imageAlt: "Drawing of a Kali Linux laptop attacking a smart bulb and a router",
       summary: "Led a team testing how a smart bulb and a router could be attacked.",
       bullets: [
@@ -164,6 +169,8 @@ window.SITE = {
       kind: "NC A&T summer camp",
       date: "Jun 2022",
       image: "assets/images/robotics-camp.svg",
+      imageFocus: "center bottom",
+      imageOnTop: true, // wide picture: show it across the top of the card on computers
       imageAlt: "Drawing of a robotic arm, a gear, and a small mBot robot",
       summary: "Designed 3D models in Inventor and coded a robot to react to its sensors.",
       bullets: [
