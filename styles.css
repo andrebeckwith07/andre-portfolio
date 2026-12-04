@@ -1031,3 +1031,8 @@ a:hover .arrow, button:hover .arrow { transform: translate(2px, -2px); }
 @media (min-width: 1200px) {
   .project:not(.featured) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
+@media (max-width: 760px) {
+  /* sized with padding instead of aspect-ratio, which works on every phone browser */
+  .project-shot, .project.featured .project-shot { height: auto; aspect-ratio: auto; }
+  .shot-zoom { position: relative; top: auto; display: block; height: 0; padding-top: 50%; }
+}

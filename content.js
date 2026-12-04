@@ -148,8 +148,8 @@ window.SITE = {
       title: "IoT Security Project",
       kind: "Johns Hopkins NSLC, team lead",
       date: "Aug 2024",
-      image: "assets/images/iot-security.svg",
-      imageFocus: "center 70%",
+      image: "assets/images/iot-security-square.svg",
+      imageFocus: "center",
       imageAlt: "Drawing of a Kali Linux laptop attacking a smart bulb and a router",
       summary: "Led a team testing how a smart bulb and a router could be attacked.",
       bullets: [
@@ -167,8 +167,8 @@ window.SITE = {
       title: "Robotics and Design Camp",
       kind: "NC A&T summer camp",
       date: "Jun 2022",
-      image: "assets/images/robotics-camp.svg",
-      imageFocus: "center 70%",
+      image: "assets/images/robotics-camp-square.svg",
+      imageFocus: "center",
       imageAlt: "Drawing of a robotic arm, a gear, and a small mBot robot",
       summary: "Designed 3D models in Inventor and coded a robot to react to its sensors.",
       bullets: [
