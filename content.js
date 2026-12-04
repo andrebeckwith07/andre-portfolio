@@ -17,6 +17,8 @@ window.SITE = {
   status: "Seeking IT + cybersecurity internships",
   // Line under your photo
   portraitCaption: "Old Dominion University · Class of 2029",
+  // Your area, shown in the footer
+  location: "Washington DC-Baltimore Area",
 
   intro:
     "I'm a sophomore at Old Dominion University studying cybersecurity with a minor in Data Science. " +
