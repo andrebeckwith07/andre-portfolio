@@ -10,7 +10,7 @@ window.SITE = {
   shortName: "Andre",
   role: "Cybersecurity Student",
   terminalUser: "andre",
-  resumeFile: "Andre-Beckwith-Resume.pdf",
+  resumeFile: "Andre-Beckwith-Resume.pdf?v=2",
   headshot: "assets/images/headshot-crop.jpg",
 
   // Small line with a green dot at the top of the page
@@ -41,7 +41,7 @@ window.SITE = {
   // decimal places, "suffix" sits right after the number, and "after" is extra text.
   // "meter" (0 to 1) shows a bar. "boxes" shows filled and empty squares.
   stats: [
-    { key: "GPA", count: 3.71, decimals: 2, after: " / 4.00", meter: 3.71 / 4 },
+    { key: "GPA", count: 3.76, decimals: 2, after: " / 4.00", meter: 3.76 / 4 },
     { key: "SIEM lab: failed logins caught", count: 36000, suffix: "+" },
     { key: "ODU Boxing Club members", count: 100, suffix: "+" },
     { key: "Certifications", count: 2, after: "earned, 2 in progress", boxes: { done: 2, total: 4 } }
@@ -326,7 +326,7 @@ window.SITE = {
   resumeCard: {
     title: "My resume",
     text: "Everything in one page: school, certifications, projects, leadership, and work. Open it in your browser or download the PDF.",
-    preview: "assets/images/resume-page-1.png"
+    preview: "assets/images/resume-page-1.png?v=2"
   },
 
   // ---------- 06 CONTACT ----------
