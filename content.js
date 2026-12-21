@@ -91,10 +91,10 @@ window.SITE = {
     {
       role: "Student Technician, IT Help Desk (Incoming)",
       org: "Old Dominion University",
-      date: "Accepted Dec 2026",
+      date: "Starting Jan 2027",
       bullets: [
-        "Joining the ODU Help Desk in the Division of Digital Transformation & Technology.",
-        "I'll help people with their tech problems and track support tickets in ServiceNow."
+        "I'll be a first responder for IT tickets and calls from students, faculty, and staff.",
+        "I'll handle tickets in ServiceNow, reset passwords, look up accounts, troubleshoot problems, and send harder issues to the right team."
       ]
     },
     {
