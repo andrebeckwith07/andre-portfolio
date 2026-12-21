@@ -10,7 +10,7 @@ window.SITE = {
   shortName: "Andre",
   role: "Cybersecurity Student",
   terminalUser: "andre",
-  resumeFile: "Andre-Beckwith-Resume.pdf?v=2",
+  resumeFile: "Andre-Beckwith-Resume.pdf?v=3",
   headshot: "assets/images/headshot-crop.jpg",
 
   // Small line with a green dot at the top of the page
@@ -335,7 +335,7 @@ window.SITE = {
   resumeCard: {
     title: "My resume",
     text: "Everything in one page: school, certifications, projects, leadership, and work. Open it in your browser or download the PDF.",
-    preview: "assets/images/resume-page-1.png?v=2"
+    preview: "assets/images/resume-page-1.png?v=3"
   },
 
   // ---------- 06 CONTACT ----------
