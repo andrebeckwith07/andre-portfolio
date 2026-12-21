@@ -89,20 +89,20 @@ window.SITE = {
   // ---------- 02 EXPERIENCE ----------
   experience: [
     {
-      role: "Student Technician, IT Help Desk (Incoming)",
+      role: "Student Technician, IT Help Desk",
       org: "Old Dominion University",
       date: "Starting Jan 2027",
       bullets: [
-        "I'll be a first responder for IT tickets and calls from students, faculty, and staff.",
-        "I'll handle tickets in ServiceNow, reset passwords, look up accounts, troubleshoot problems, and send harder issues to the right team."
+        "First responder for IT tickets and calls from students, faculty, and staff.",
+        "Handle tickets in ServiceNow, reset passwords, look up accounts, troubleshoot problems, and send harder issues to the right team."
       ]
     },
     {
-      role: "Undergraduate Researcher (Incoming)",
+      role: "Undergraduate Researcher",
       org: "VICEROY Program, Old Dominion University",
-      date: "Selected Dec 2026",
+      date: "Starting Spring 2027",
       bullets: [
-        "Picked after an interview for a Department of Defense program research project, \"Securing Agentic AI: Detecting and Preventing Unsafe Actions.\"",
+        "Part of a research team on a Department of Defense program project, \"Securing Agentic AI: Detecting and Preventing Unsafe Actions.\"",
         "The team studies how AI tools can be tricked by hidden instructions (prompt injection), then builds and tests safeguards that check if an AI's actions are allowed."
       ]
     },
