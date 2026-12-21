@@ -91,7 +91,7 @@ window.SITE = {
     {
       role: "Student Technician, IT Help Desk",
       org: "Old Dominion University",
-      date: "Starting Jan 2027",
+      date: "Jan 2027 - Present",
       bullets: [
         "First responder for IT tickets and calls from students, faculty, and staff.",
         "Handle tickets in ServiceNow, reset passwords, look up accounts, troubleshoot problems, and send harder issues to the right team."
@@ -100,10 +100,10 @@ window.SITE = {
     {
       role: "Undergraduate Researcher",
       org: "VICEROY Program, Old Dominion University",
-      date: "Starting Spring 2027",
+      date: "Jan 2027 - Present",
       bullets: [
-        "Part of a research team on a Department of Defense program project, \"Securing Agentic AI: Detecting and Preventing Unsafe Actions.\"",
-        "The team studies how AI tools can be tricked by hidden instructions (prompt injection), then builds and tests safeguards that check if an AI's actions are allowed."
+        "Research AI security for a Department of Defense program project, \"Securing Agentic AI: Detecting and Preventing Unsafe Actions.\"",
+        "Study how AI tools can be tricked by hidden instructions (prompt injection), and build and test safeguards that check if an AI's actions are allowed."
       ]
     },
     {
