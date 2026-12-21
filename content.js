@@ -230,6 +230,16 @@ window.SITE = {
             link: { label: "@oduboxingclub on Instagram", url: "https://www.instagram.com/oduboxingclub" }
     },
     {
+      role: "General Officer",
+      org: "Cyber Security Student Association (CS2A), ODU",
+      date: "Jan 2027 - Present",
+      bullets: [
+        "Help lead ODU's cybersecurity club, open to every major, with workshops, cyber study halls, and competitions like ODU Cyber Ops.",
+        "Plan and run club events and projects that keep members coming back.",
+        "Pitched themed study nights for Security+ and AWS, where members who passed coach the next group, plus 15-minute live tool demos."
+      ]
+    },
+    {
       role: "Founder",
       org: "Monarch Boxing",
       date: "Jan 2026 - Present",
