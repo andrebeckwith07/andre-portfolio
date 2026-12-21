@@ -33,7 +33,7 @@ He is a cybersecurity student who already has real proof: Security+ earned on th
 
 - One-page site in plain HTML, CSS, and JavaScript. No build step, nothing to install.
 - All words live in `content.js`. `main.js` builds the page from it. Keep this split so Andre can edit text without touching layout code.
-- Sections to keep: hero, resume, about and skills, projects, certifications and honors, experience, leadership, galleries ("Beyond the classroom"), contact.
+- Sections to keep: hero, resume, about and skills, experience, projects, certifications and honors, leadership, galleries ("Beyond the classroom"), contact.
 - Mini Monarch (`monarch.js`), the original little boxer who follows the visitor down the page, is part of the site.
 - Videos are compressed copies in `assets/videos`. Full-size originals stay off GitHub.
 - Undecided: boxing flyers for the galleries have not been provided yet.

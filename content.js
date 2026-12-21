@@ -86,7 +86,38 @@ window.SITE = {
     ]
   },
 
-  // ---------- 02 PROJECTS ----------
+  // ---------- 02 EXPERIENCE ----------
+  experience: [
+    {
+      role: "Undergraduate Researcher (Incoming)",
+      org: "VICEROY Program, Old Dominion University",
+      date: "Selected Dec 2026",
+      bullets: [
+        "Picked after an interview to join the research team for \"Securing Agentic AI: Detecting and Preventing Unsafe Actions.\"",
+        "The project looks at how to spot and stop unsafe actions by AI agents, which are AI tools that can act on their own."
+      ]
+    },
+    {
+      role: "Retail Sales Associate",
+      org: "Dick's Sporting Goods",
+      date: "Jun 2026 - Aug 2026",
+      bullets: [
+        "Used point-of-sale and inventory systems for sales, returns, exchanges, and price overrides.",
+        "Fixed register, scanner, and pricing problems on the spot and trained new hires on store systems."
+      ]
+    },
+    {
+      role: "Cashier",
+      org: "Safeway",
+      date: "Nov 2023 - Jul 2025",
+      bullets: [
+        "Used the point-of-sale system every day and handled cash and card payments securely.",
+        "Fixed register and card reader issues, followed privacy and secure payment rules, and trained new employees."
+      ]
+    }
+  ],
+
+  // ---------- 03 PROJECTS ----------
   projects: [
     {
       title: "Azure Sentinel SIEM Lab",
@@ -183,7 +214,7 @@ window.SITE = {
     }
   ],
 
-  // ---------- 03 CERTIFICATIONS ----------
+  // ---------- 04 CERTIFICATIONS ----------
   certifications: [
     { name: "CompTIA Security+", status: "earned", note: "Passed on my first try." },
     { name: "Google Cybersecurity Professional Certificate", status: "earned", note: "" },
@@ -193,28 +224,6 @@ window.SITE = {
   training: [
     "Johns Hopkins (NSLC) cybersecurity program",
     "NC A&T robotics camp"
-  ],
-
-  // ---------- 04 EXPERIENCE ----------
-  experience: [
-    {
-      role: "Retail Sales Associate",
-      org: "Dick's Sporting Goods",
-      date: "Jun 2026 - Aug 2026",
-      bullets: [
-        "Used point-of-sale and inventory systems for sales, returns, exchanges, and price overrides.",
-        "Fixed register, scanner, and pricing problems on the spot and trained new hires on store systems."
-      ]
-    },
-    {
-      role: "Cashier",
-      org: "Safeway",
-      date: "Nov 2023 - Jul 2025",
-      bullets: [
-        "Used the point-of-sale system every day and handled cash and card payments securely.",
-        "Fixed register and card reader issues, followed privacy and secure payment rules, and trained new employees."
-      ]
-    }
   ],
 
   // ---------- 05 LEADERSHIP ----------
