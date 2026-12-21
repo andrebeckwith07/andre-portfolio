@@ -58,7 +58,7 @@ window.SITE = {
     about: "Build it, break it, secure it.",
     projects: "Labs I've built and broken.",
     certifications: "Proof of the work.",
-    experience: "Where I've worked.",
+    experience: "Where I've worked and what's next.",
     leadership: "Building teams, not just labs.",
     galleries: "Beyond the classroom"
   },
@@ -89,12 +89,21 @@ window.SITE = {
   // ---------- 02 EXPERIENCE ----------
   experience: [
     {
+      role: "Student Technician, IT Help Desk (Incoming)",
+      org: "Old Dominion University",
+      date: "Accepted Dec 2026",
+      bullets: [
+        "Joining the ODU Help Desk in the Division of Digital Transformation & Technology.",
+        "I'll help people with their tech problems and track support tickets in ServiceNow."
+      ]
+    },
+    {
       role: "Undergraduate Researcher (Incoming)",
       org: "VICEROY Program, Old Dominion University",
       date: "Selected Dec 2026",
       bullets: [
-        "Picked after an interview to join the research team for \"Securing Agentic AI: Detecting and Preventing Unsafe Actions.\"",
-        "The project looks at how to spot and stop unsafe actions by AI agents, which are AI tools that can act on their own."
+        "Picked after an interview for a Department of Defense program research project, \"Securing Agentic AI: Detecting and Preventing Unsafe Actions.\"",
+        "The team studies how AI tools can be tricked by hidden instructions (prompt injection), then builds and tests safeguards that check if an AI's actions are allowed."
       ]
     },
     {
