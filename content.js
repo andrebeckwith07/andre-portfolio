@@ -58,7 +58,7 @@ window.SITE = {
     about: "Build it, break it, secure it.",
     projects: "Labs I've built and broken.",
     certifications: "Proof of the work.",
-    experience: "Where I've worked and what's next.",
+    experience: "What I'm working on.",
     leadership: "Building teams, not just labs.",
     galleries: "Beyond the classroom"
   },
@@ -104,24 +104,6 @@ window.SITE = {
       bullets: [
         "Research AI security for a Department of Defense program project, \"Securing Agentic AI: Detecting and Preventing Unsafe Actions.\"",
         "Study how AI tools can be tricked by hidden instructions (prompt injection), and build and test safeguards that check if an AI's actions are allowed."
-      ]
-    },
-    {
-      role: "Retail Sales Associate",
-      org: "Dick's Sporting Goods",
-      date: "Jun 2026 - Aug 2026",
-      bullets: [
-        "Used point-of-sale and inventory systems for sales, returns, exchanges, and price overrides.",
-        "Fixed register, scanner, and pricing problems on the spot and trained new hires on store systems."
-      ]
-    },
-    {
-      role: "Cashier",
-      org: "Safeway",
-      date: "Nov 2023 - Jul 2025",
-      bullets: [
-        "Used the point-of-sale system every day and handled cash and card payments securely.",
-        "Fixed register and card reader issues, followed privacy and secure payment rules, and trained new employees."
       ]
     }
   ],
