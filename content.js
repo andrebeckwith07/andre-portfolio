@@ -98,7 +98,7 @@ window.SITE = {
       ]
     },
     {
-      role: "Undergraduate Researcher",
+      role: "AI Security Researcher (Undergraduate)",
       org: "VICEROY Program, Old Dominion University",
       date: "Jan 2027 - Present",
       bullets: [
